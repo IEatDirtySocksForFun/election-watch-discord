@@ -1,0 +1,101 @@
+{
+ "Root": {
+  "WriteTime": "2026-11-30T15:01:47.56",
+  "StatewideSummary": {
+   "Race": [
+    {
+     "OFFICEID": "4912",
+     "SubSortOrder": "United States Representative, (1) District",
+     "OFFICE_TITLE": "United States Representative, First District",
+     "NumofSeats": "1",
+     "BALLOT_ORDER": "100",
+     "Candidates": {
+      "Candidate": [
+       {
+        "NAME_ON_BALLOT": "Frank J. Mrvan",
+        "isWinner": "T",
+        "POLITICALPARTYID": "1021",
+        "PARTY": "D",
+        "DISPLAY_COLOR": "#007ECD",
+        "TOTAL": 142270,
+        "CandidateName": "Mrvan, Frank Frank",
+        "SORT_ORDER": "10"
+       },
+       {
+        "NAME_ON_BALLOT": "Barb Regnitz",
+        "isWinner": "F",
+        "POLITICALPARTYID": "1022",
+        "PARTY": "R",
+        "DISPLAY_COLOR": "#F63D3D",
+        "TOTAL": 83468,
+        "CandidateName": "Regnitz, Barbara Barbara",
+        "SORT_ORDER": "15"
+       },
+       {
+        "NAME_ON_BALLOT": "Alexander R (Alex) Degman (W/I)",
+        "isWinner": "F",
+        "POLITICALPARTYID": "1006",
+        "PARTY": "I",
+        "DISPLAY_COLOR": "#008000",
+        "TOTAL": 50,
+        "CandidateName": "Degman, Alexander Alexander",
+        "SORT_ORDER": "26"
+       },
+       {
+        "NAME_ON_BALLOT": "Prescription Dope Deaths Johnson, Jr (W/I)",
+        "isWinner": "F",
+        "POLITICALPARTYID": "1012",
+        "PARTY": "O",
+        "DISPLAY_COLOR": "#008000",
+        "TOTAL": 17,
+        "CandidateName": "Johnson, Prescription James",
+        "SORT_ORDER": "591"
+       }
+      ]
+     }
+    },
+    {
+     "OFFICEID": "2136",
+     "SubSortOrder": "United States Representative, (2) District",
+     "OFFICE_TITLE": "United States Representative, Second District",
+     "NumofSeats": "1",
+     "BALLOT_ORDER": "100",
+     "Candidates": {
+      "Candidate": [
+       {
+        "NAME_ON_BALLOT": "Rudy Yakym",
+        "isWinner": "T",
+        "POLITICALPARTYID": "1022",
+        "PARTY": "R",
+        "DISPLAY_COLOR": "#F63D3D",
+        "TOTAL": 98918,
+        "CandidateName": "Yakym, Rudy Rudy",
+        "SORT_ORDER": "15"
+       },
+       {
+        "NAME_ON_BALLOT": "Jamee Decio",
+        "isWinner": "F",
+        "POLITICALPARTYID": "1021",
+        "PARTY": "D",
+        "DISPLAY_COLOR": "#007ECD",
+        "TOTAL": 89077,
+        "CandidateName": "Decio, Jamee Jamee",
+        "SORT_ORDER": "10"
+       },
+       {
+        "NAME_ON_BALLOT": "William Eric Henry",
+        "isWinner": "F",
+        "POLITICALPARTYID": "1014",
+        "PARTY": "L",
+        "DISPLAY_COLOR": "#008000",
+        "TOTAL": 5209,
+        "CandidateName": "Henry, William William",
+        "SORT_ORDER": "30"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

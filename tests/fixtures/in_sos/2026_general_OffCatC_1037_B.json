@@ -1,0 +1,38 @@
+{
+ "Root": {
+  "WriteTime": "2026-11-30T15:01:45.647",
+  "StatewideSummary": {
+   "Race": {
+    "OFFICEID": "1309",
+    "SubSortOrder": "Treasurer of State",
+    "OFFICE_TITLE": "Treasurer Of State",
+    "NumofSeats": "1",
+    "BALLOT_ORDER": "70",
+    "Candidates": {
+     "Candidate": [
+      {
+       "NAME_ON_BALLOT": "Daniel Elliott",
+       "isWinner": "T",
+       "POLITICALPARTYID": "1022",
+       "PARTY": "R",
+       "DISPLAY_COLOR": "#F63D3D",
+       "TOTAL": 980239,
+       "CandidateName": "Elliott, Daniel Daniel",
+       "SORT_ORDER": "15"
+      },
+      {
+       "NAME_ON_BALLOT": "Coumba Kebe",
+       "isWinner": "F",
+       "POLITICALPARTYID": "1021",
+       "PARTY": "D",
+       "DISPLAY_COLOR": "#007ECD",
+       "TOTAL": 941117,
+       "CandidateName": "Kebe, Coumba Coumba",
+       "SORT_ORDER": "10"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

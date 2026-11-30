@@ -1,0 +1,68 @@
+{
+ "Root": {
+  "WriteTime": "2026-11-30T15:01:38.39",
+  "StatewideSummary": {
+   "Race": {
+    "OFFICEID": "2258",
+    "SubSortOrder": "Secretary of State",
+    "OFFICE_TITLE": "Secretary Of State",
+    "NumofSeats": "1",
+    "BALLOT_ORDER": "50",
+    "Candidates": {
+     "Candidate": [
+      {
+       "NAME_ON_BALLOT": "Beau Bayh",
+       "isWinner": "T",
+       "POLITICALPARTYID": "1021",
+       "PARTY": "D",
+       "DISPLAY_COLOR": "#007ECD",
+       "TOTAL": 1007815,
+       "CandidateName": "Bayh, Beau Beau",
+       "SORT_ORDER": "10"
+      },
+      {
+       "NAME_ON_BALLOT": "Max Engling",
+       "isWinner": "F",
+       "POLITICALPARTYID": "1022",
+       "PARTY": "R",
+       "DISPLAY_COLOR": "#F63D3D",
+       "TOTAL": 829083,
+       "CandidateName": "Engling, Max Max",
+       "SORT_ORDER": "15"
+      },
+      {
+       "NAME_ON_BALLOT": "Greg Ballard",
+       "isWinner": "F",
+       "POLITICALPARTYID": "1007",
+       "PARTY": "Lp",
+       "DISPLAY_COLOR": "#008000",
+       "TOTAL": 70068,
+       "CandidateName": "Ballard, Greg Gregory",
+       "SORT_ORDER": "240"
+      },
+      {
+       "NAME_ON_BALLOT": "Lauri A. Shillings",
+       "isWinner": "F",
+       "POLITICALPARTYID": "1014",
+       "PARTY": "L",
+       "DISPLAY_COLOR": "#008000",
+       "TOTAL": 38663,
+       "CandidateName": "Shillings, Lauri Lauri",
+       "SORT_ORDER": "30"
+      },
+      {
+       "NAME_ON_BALLOT": "Andrew Delano (W/I)",
+       "isWinner": "F",
+       "POLITICALPARTYID": "1030",
+       "PARTY": "Nsaw",
+       "DISPLAY_COLOR": "#008000",
+       "TOTAL": 139,
+       "CandidateName": "Delano, Andrew Andrew",
+       "SORT_ORDER": "581"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

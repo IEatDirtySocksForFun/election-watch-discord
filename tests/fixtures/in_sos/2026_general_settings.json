@@ -1,0 +1,14 @@
+{
+ "Root": {
+  "WriteTime": "2026-11-30T15:02:33.243",
+  "IntervalInMinutes": "2",
+  "VersionCode": "20261130_150047",
+  "VersionType": "B",
+  "CurrentElection": "11/03/2026",
+  "JSONContainer": "site",
+  "StateFP": "18",
+  "DefaultMapName": "mapDataIndianaCounties2013",
+  "ElectionType": "G",
+  "Certified": "F"
+ }
+}

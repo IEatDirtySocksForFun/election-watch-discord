@@ -24,7 +24,10 @@ files, so ``precincts_*`` stay empty.
 
 Election folders follow ``<year><General|Primary>``; the live site serves the
 current election under ``/archive/`` as well, but a brand-new election can appear
-at the root path first, so both are tried.
+at the root path first, so both are tried. While an election is current it is also
+served from ``/site/data/`` (the folder the Angular app reads); the 2026 general
+answered there before any ``/archive/2026General/`` folder existed, so that path is
+read last, and only when ``settings.json`` names the requested election.
 """
 
 from __future__ import annotations
@@ -60,6 +63,8 @@ _WANTED = (
     "LIEUTENANT GOVERNOR",
     "ATTORNEY GENERAL",
     "SECRETARY OF STATE",
+    "TREASURER OF STATE",
+    "STATE COMPTROLLER",
     "STATE SENATOR",
     "STATE REPRESENTATIVE",
 )
@@ -72,7 +77,10 @@ _STATEWIDE = {
     "ATTORNEY GENERAL": "AG",
     "SECRETARY OF STATE": "SOS",
     "STATE TREASURER": "TREAS",
+    "TREASURER OF STATE": "TREAS",
     "STATE AUDITOR": "AUD",
+    "STATE COMPTROLLER": "COMP",
+    "STATE COMPTROLLER (AUDITOR OF STATE)": "COMP",
     "SUPERINTENDENT OF PUBLIC INSTRUCTION": "SUPT",
 }
 
@@ -202,6 +210,23 @@ def categories(payload: dict) -> list[tuple[str, str]]:
     return found
 
 
+async def _read_root(client: httpx.AsyncClient, prefix: str) -> tuple[str, dict, dict]:
+    """(data_base, settings, category index) under one ENR prefix."""
+    settings = await c.get_json(client, f"{prefix}/data/settings.json")
+    index = await c.get_json(client, f"{prefix}/data/statewideElectionsC_{_version(settings)}.json")
+    if not isinstance(settings, dict) or not isinstance(index, dict):
+        raise SourceUnavailable(f"IN: {prefix}/data returned unexpected JSON")
+    return f"{prefix}/data", settings, index
+
+
+def _current_election(settings: dict) -> str:
+    root = settings.get("Root") if isinstance(settings, dict) else None
+    try:
+        return c.iso_date(str((root or {}).get("CurrentElection") or ""))
+    except ValueError as exc:
+        raise SourceUnavailable("IN: settings.json has no CurrentElection date") from exc
+
+
 async def _load(client: httpx.AsyncClient, date: str) -> tuple[str, dict, dict]:
     """Locate the data folder; returns (data_base, settings, category index)."""
     folder = ELECTIONS.get(date)
@@ -210,14 +235,19 @@ async def _load(client: httpx.AsyncClient, date: str) -> tuple[str, dict, dict]:
     last: SourceUnavailable | None = None
     for prefix in (f"{BASE}/archive/{folder}", f"{BASE}/{folder}"):
         try:
-            settings = await c.get_json(client, f"{prefix}/data/settings.json")
-            index = await c.get_json(client, f"{prefix}/data/statewideElectionsC_{_version(settings)}.json")
+            return await _read_root(client, prefix)
         except SourceUnavailable as exc:
             last = exc
-            continue
-        if isinstance(settings, dict) and isinstance(index, dict):
-            return f"{prefix}/data", settings, index  # type: ignore[return-value]
-    raise SourceUnavailable(f"IN: ENR data for {date} is not published ({last})")
+    # The election being counted lives in the app's own /site/data folder until it is
+    # archived; accept that copy only when its settings name the requested election.
+    try:
+        site = await _read_root(client, f"{BASE}/site")
+        current = _current_election(site[1])
+    except SourceUnavailable as exc:
+        raise SourceUnavailable(f"IN: ENR data for {date} is not published (archive: {last}; site: {exc})") from exc
+    if current != date:
+        raise SourceUnavailable(f"IN: /site/data serves {current}, not {date}")
+    return site
 
 
 def _version(settings) -> str:

@@ -1,0 +1,51 @@
+{
+ "Root": {
+  "WriteTime": "2026-11-30T15:01:50.397",
+  "StatewideSummary": {
+   "Race": [
+    {
+     "OFFICEID": "1874",
+     "SubSortOrder": "State Representative, District 001",
+     "OFFICE_TITLE": "State Representative, District 001",
+     "NumofSeats": "1",
+     "BALLOT_ORDER": "120",
+     "Candidates": {
+      "Candidate": [
+       {
+        "NAME_ON_BALLOT": "Carolyn B. Jackson",
+        "isWinner": "T",
+        "POLITICALPARTYID": "1021",
+        "PARTY": "D",
+        "DISPLAY_COLOR": "#007ECD",
+        "TOTAL": 11608,
+        "CandidateName": "Jackson, Carolyn Carolyn",
+        "SORT_ORDER": "10"
+       }
+      ]
+     }
+    },
+    {
+     "OFFICEID": "4480",
+     "SubSortOrder": "State Representative, District 002",
+     "OFFICE_TITLE": "State Representative, District 002",
+     "NumofSeats": "1",
+     "BALLOT_ORDER": "120",
+     "Candidates": {
+      "Candidate": [
+       {
+        "NAME_ON_BALLOT": "Earl Harris, Jr.",
+        "isWinner": "T",
+        "POLITICALPARTYID": "1021",
+        "PARTY": "D",
+        "DISPLAY_COLOR": "#007ECD",
+        "TOTAL": 12498,
+        "CandidateName": "Harris, Earl Earl",
+        "SORT_ORDER": "10"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

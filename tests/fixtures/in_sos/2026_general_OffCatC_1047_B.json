@@ -1,0 +1,48 @@
+{
+ "Root": {
+  "WriteTime": "2026-11-30T15:01:42.777",
+  "StatewideSummary": {
+   "Race": {
+    "OFFICEID": "1405",
+    "SubSortOrder": "State Comptroller (Auditor of State)",
+    "OFFICE_TITLE": "State Comptroller (Auditor Of State)",
+    "NumofSeats": "1",
+    "BALLOT_ORDER": "60",
+    "Candidates": {
+     "Candidate": [
+      {
+       "NAME_ON_BALLOT": "Jessica Bailey",
+       "isWinner": "T",
+       "POLITICALPARTYID": "1021",
+       "PARTY": "D",
+       "DISPLAY_COLOR": "#007ECD",
+       "TOTAL": 959833,
+       "CandidateName": "Bailey, Jessica Jessica",
+       "SORT_ORDER": "10"
+      },
+      {
+       "NAME_ON_BALLOT": "Elise Nieshalla",
+       "isWinner": "F",
+       "POLITICALPARTYID": "1022",
+       "PARTY": "R",
+       "DISPLAY_COLOR": "#F63D3D",
+       "TOTAL": 909968,
+       "CandidateName": "Nieshalla, Elise Elise",
+       "SORT_ORDER": "15"
+      },
+      {
+       "NAME_ON_BALLOT": "John Schick",
+       "isWinner": "F",
+       "POLITICALPARTYID": "1014",
+       "PARTY": "L",
+       "DISPLAY_COLOR": "#008000",
+       "TOTAL": 55948,
+       "CandidateName": "Schick, John John",
+       "SORT_ORDER": "30"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
