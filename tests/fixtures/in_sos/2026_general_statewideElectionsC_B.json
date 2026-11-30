@@ -1,0 +1,229 @@
+{
+ "Root": {
+  "WriteTime": "2026-11-30T15:01:23.36",
+  "List": [
+   {
+    "Heading": "Federal",
+    "Items": {
+     "Item": [
+      {
+       "OFFICECATEGORYID": "1005",
+       "OFFICE_CATEGORY_NAME": "US Representative",
+       "BALLOT_ORDER": "100",
+       "ALLREPORTED": "0",
+       "MAPCODE": "mapDataIndianaUsHouse2022"
+      }
+     ]
+    }
+   },
+   {
+    "Heading": "State",
+    "Items": {
+     "Item": [
+      {
+       "OFFICECATEGORYID": "1041",
+       "OFFICE_CATEGORY_NAME": "Secretary of State",
+       "BALLOT_ORDER": "50",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1047",
+       "OFFICE_CATEGORY_NAME": "State Comptroller (Auditor of State)",
+       "BALLOT_ORDER": "60",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1037",
+       "OFFICE_CATEGORY_NAME": "Treasurer of State",
+       "BALLOT_ORDER": "70",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1018",
+       "OFFICE_CATEGORY_NAME": "State Senator",
+       "BALLOT_ORDER": "110",
+       "ALLREPORTED": "0",
+       "MAPCODE": "mapDataIndianaStateSenate2022"
+      },
+      {
+       "OFFICECATEGORYID": "1040",
+       "OFFICE_CATEGORY_NAME": "State Representative",
+       "BALLOT_ORDER": "120",
+       "ALLREPORTED": "0",
+       "MAPCODE": "mapDataIndianaStateHouse2022"
+      },
+      {
+       "OFFICECATEGORYID": "1020",
+       "OFFICE_CATEGORY_NAME": "Judge, Circuit Court",
+       "BALLOT_ORDER": "130",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1028",
+       "OFFICE_CATEGORY_NAME": "Judge, Superior Court",
+       "BALLOT_ORDER": "140",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1010",
+       "OFFICE_CATEGORY_NAME": "Prosecuting Attorney",
+       "BALLOT_ORDER": "170",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1008",
+       "OFFICE_CATEGORY_NAME": "Judge, Small Claims Court",
+       "BALLOT_ORDER": "310",
+       "ALLREPORTED": "0"
+      }
+     ]
+    }
+   },
+   {
+    "Heading": "Local",
+    "Items": {
+     "Item": [
+      {
+       "OFFICECATEGORYID": "1042",
+       "OFFICE_CATEGORY_NAME": "Clerk of the Circuit Court",
+       "BALLOT_ORDER": "180",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1011",
+       "OFFICE_CATEGORY_NAME": "County Auditor",
+       "BALLOT_ORDER": "190",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1015",
+       "OFFICE_CATEGORY_NAME": "County Recorder",
+       "BALLOT_ORDER": "200",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1025",
+       "OFFICE_CATEGORY_NAME": "County Treasurer",
+       "BALLOT_ORDER": "210",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1046",
+       "OFFICE_CATEGORY_NAME": "County Sheriff",
+       "BALLOT_ORDER": "220",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1004",
+       "OFFICE_CATEGORY_NAME": "County Coroner",
+       "BALLOT_ORDER": "230",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1029",
+       "OFFICE_CATEGORY_NAME": "County Surveyor",
+       "BALLOT_ORDER": "240",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1026",
+       "OFFICE_CATEGORY_NAME": "County Assessor",
+       "BALLOT_ORDER": "250",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1024",
+       "OFFICE_CATEGORY_NAME": "County Commissioner",
+       "BALLOT_ORDER": "260",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1034",
+       "OFFICE_CATEGORY_NAME": "County Council Member",
+       "BALLOT_ORDER": "270",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1044",
+       "OFFICE_CATEGORY_NAME": "Township Assessor",
+       "BALLOT_ORDER": "280",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1021",
+       "OFFICE_CATEGORY_NAME": "Township Trustee",
+       "BALLOT_ORDER": "290",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1023",
+       "OFFICE_CATEGORY_NAME": "Township Board Member",
+       "BALLOT_ORDER": "300",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1002",
+       "OFFICE_CATEGORY_NAME": "Mayor",
+       "BALLOT_ORDER": "330",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1014",
+       "OFFICE_CATEGORY_NAME": "City Clerk or Clerk/Treasurer",
+       "BALLOT_ORDER": "340",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1031",
+       "OFFICE_CATEGORY_NAME": "Judge, City Court",
+       "BALLOT_ORDER": "350",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1033",
+       "OFFICE_CATEGORY_NAME": "City-County or City Common Council Member",
+       "BALLOT_ORDER": "360",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1001",
+       "OFFICE_CATEGORY_NAME": "Town Clerk-Treasurer",
+       "BALLOT_ORDER": "370",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1038",
+       "OFFICE_CATEGORY_NAME": "Town Council Member",
+       "BALLOT_ORDER": "390",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1017",
+       "OFFICE_CATEGORY_NAME": "School Board Member",
+       "BALLOT_ORDER": "420",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1035",
+       "OFFICE_CATEGORY_NAME": "Constable of Small Claims Court",
+       "BALLOT_ORDER": "500",
+       "ALLREPORTED": "0"
+      },
+      {
+       "OFFICECATEGORYID": "1039",
+       "OFFICE_CATEGORY_NAME": "Other",
+       "BALLOT_ORDER": "9990",
+       "ALLREPORTED": "0"
+      }
+     ]
+    }
+   },
+   {
+    "Heading": "Major Political Party",
+    "Items": {
+     "Item": []
+    }
+   }
+  ]
+ }
+}

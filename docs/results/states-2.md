@@ -18,7 +18,7 @@ state.
 | AR    | `ar_sos`  | SOS election page → Tally-ENR `FullDataFile.json`                     | verified fixture (2024); 2026 UUID format has no contest names                 |
 | ID    | `id_sos`  | SOS results archive pages (embedded reactable JSON)                   | verified fixture + live run (2024 general)                                     |
 | IL    | `il_sbe`  | SBE `ElectionVoteTotals.aspx` HTML                                    | verified fixture + live run (2026 primary); 2026 general not published yet     |
-| IN    | `in_sos`  | `enr.indianavoters.in.gov/archive/<election>/data/*.json`             | verified fixture + live run (2024 general)                                     |
+| IN    | `in_sos`  | `enr.indianavoters.in.gov/{archive/<election>,site}/data/*.json`      | verified fixtures + live run (2024 general; 2026 general from `site/data`)     |
 | CA    | `ca_sos`  | `media.sos.ca.gov/media/<office>.json`                                | verified fixture                                                               |
 | CT    | `ct_sots` | `ct.elstats.civera.com` search CSV                                    | verified fixture; no 2026 general rows on 2026-11-03                           |
 | CT    | `ct_ems`  | Secretary of the State EMS JSON (`ctemspublic.pcctg.net`)             | verified fixture (2026 general, 0 votes)                                       |
@@ -151,14 +151,25 @@ state.
 
 ## IN — `electionwatch/sources/results/in_sos.py`
 
-- Feed: static Angular data files under `archive/2024General/data/` (no directory
-  listing). https://enr.indianavoters.in.gov/archive/2024General/data/settings.json gives
-  `VersionType` (e.g. `A`); `statewideElectionsC_A.json` holds the office categories and
-  there is one `OffCatC_<category>_A.json` per category (`Root.StatewideSummary.Race` with
-  `OFFICE_TITLE`, `Candidates.Candidate`, `VOTES`, `PARTY_NAME`).
-- Categories read: 1006 US Senator, 1005 US Representative, 1007 Governor,
-  1018 State Senator, 1039 State Representative.
-- Status: verified fixture; a live run for 2024 returned `IN SEN` (Jim Banks).
+- Feed: static Angular data files. The election being counted is served from
+  https://enr.indianavoters.in.gov/site/data/ (the folder the app reads); older elections
+  move to `archive/<election>/data/`. `settings.json` gives `VersionType` (e.g. `A`,
+  `B`), `CurrentElection` and `ElectionType`; `statewideElectionsC_<v>.json` holds the
+  office categories and there is one `OffCatC_<category>_<v>.json` per category
+  (`Root.StatewideSummary.Race` with `OFFICE_TITLE`, `Candidates.Candidate`, `TOTAL`,
+  `PARTY`, `isWinner`).
+- The adapter tries `archive/<election>/data/`, then `<election>/data/`, then
+  `site/data/`. The last one holds whatever election is current, so it is used only
+  when its `CurrentElection` matches the requested date.
+- Categories are matched by name (`US Representative`, `Secretary of State`,
+  `Treasurer of State`, `State Comptroller (Auditor of State)`, `State Senator`,
+  `State Representative`), because ids change between elections: 2026 uses 1040 for
+  State Representative (1039 is "Other"), and 1037/1041/1047 for the statewide
+  executive offices.
+- Status: verified fixtures for the 2024 general archive and the 2026 general site
+  folder; a live run on 2026-11-30 returned 137 races (9 US House, 100 state House,
+  25 state Senate, plus `IN TREAS`, `IN SOS` and `IN COMP`), with the same vote totals
+  as the published pages. Indiana has no US Senate or Governor race on the 2026 ballot.
 - `source_updated_at` is the JSON file's own `WriteTime` (a build stamp), not a
   live update clock.
 

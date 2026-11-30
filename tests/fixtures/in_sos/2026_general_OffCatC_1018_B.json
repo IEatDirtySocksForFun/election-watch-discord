@@ -1,0 +1,71 @@
+{
+ "Root": {
+  "WriteTime": "2026-11-30T15:01:49.643",
+  "StatewideSummary": {
+   "Race": [
+    {
+     "OFFICEID": "2938",
+     "SubSortOrder": "State Senator, District 01",
+     "OFFICE_TITLE": "State Senator, District 01",
+     "NumofSeats": "1",
+     "BALLOT_ORDER": "110",
+     "Candidates": {
+      "Candidate": [
+       {
+        "NAME_ON_BALLOT": "Scott Houldieson",
+        "isWinner": "T",
+        "POLITICALPARTYID": "1021",
+        "PARTY": "D",
+        "DISPLAY_COLOR": "#007ECD",
+        "TOTAL": 26550,
+        "CandidateName": "Houldieson, Scott Scott",
+        "SORT_ORDER": "10"
+       },
+       {
+        "NAME_ON_BALLOT": "Trevor G. De Vries",
+        "isWinner": "F",
+        "POLITICALPARTYID": "1022",
+        "PARTY": "R",
+        "DISPLAY_COLOR": "#F63D3D",
+        "TOTAL": 19917,
+        "CandidateName": "De Vries, Trevor Trevor",
+        "SORT_ORDER": "15"
+       }
+      ]
+     }
+    },
+    {
+     "OFFICEID": "4495",
+     "SubSortOrder": "State Senator, District 04",
+     "OFFICE_TITLE": "State Senator, District 04",
+     "NumofSeats": "1",
+     "BALLOT_ORDER": "110",
+     "Candidates": {
+      "Candidate": [
+       {
+        "NAME_ON_BALLOT": "Rodney Pol",
+        "isWinner": "T",
+        "POLITICALPARTYID": "1021",
+        "PARTY": "D",
+        "DISPLAY_COLOR": "#007ECD",
+        "TOTAL": 24196,
+        "CandidateName": "Pol, Rodney Rodney",
+        "SORT_ORDER": "10"
+       },
+       {
+        "NAME_ON_BALLOT": "Nate Uldricks",
+        "isWinner": "F",
+        "POLITICALPARTYID": "1022",
+        "PARTY": "R",
+        "DISPLAY_COLOR": "#F63D3D",
+        "TOTAL": 15469,
+        "CandidateName": "Uldricks, Nathan Nathan",
+        "SORT_ORDER": "15"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
