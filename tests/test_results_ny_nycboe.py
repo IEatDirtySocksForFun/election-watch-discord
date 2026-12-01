@@ -157,11 +157,82 @@ def test_fetch_raises_when_nothing_is_published(monkeypatch):
         asyncio.run(go())
 
 
+GOV_2026 = "Governor Lieutenant Governor"
+GOV_PATH = (
+    "/sites/default/files/pdf/election_results/2026/20261103General Election/"
+    "00000500000Citywide Governor_Lieutenant Governor Citywide Recap.csv"
+)
+
+
+def test_2026_index_lists_the_live_general_feed():
+    html = (FIX / "nyc_2026_index.html").read_text(encoding="utf-8")
+    entries = ny_nycboe.parse_index(html, "2026-11-03")
+    assert [(entry["county"], entry["contest"]) for entry in entries] == [
+        ("Citywide", GOV_2026),
+        ("Citywide", "State Comptroller"),
+        ("New York", GOV_2026),
+    ]
+    # The four Crossover rows on the same page belong to the June primary and are skipped.
+    assert "Crossover" not in {entry["county"] for entry in entries}
+    assert ny_nycboe.parse_index(html, "2024-11-05") == []
+
+
+def test_2026_citywide_governor_ticket_parses():
+    result = ny_nycboe.parse_recap(
+        (FIX / "nyc_2026_gov_citywide.csv").read_text(encoding="utf-8"),
+        county="Citywide",
+        contest=GOV_2026,
+        fetched_at=AT,
+    )[0]
+    assert format_key(result.key) == "NY GOV"
+    assert result.title == GOV_2026
+    cands = {candidate.name: (candidate.party, candidate.votes) for candidate in result.candidates}
+    # One row per party line: Democratic + Working Families, Republican + Conservative + Vote Affordable.
+    assert cands["Kathy C. Hochul / Adrienne E. Adams"] == ("DEM", 1597493)
+    assert cands["Bruce A. Blakeman / Todd Hood"] == ("REP", 491431)
+    assert cands["UNATTRIBUTABLE WRITE-IN (Write-In)"] == ("WRI", 1752)
+    assert not set(cands) & {"Public Counter", "Absentee / Military", "Affidavit", "Federal"}
+    assert result.total_votes == sum(candidate.votes for candidate in result.candidates)
+
+
+def test_only_the_file_name_loses_the_underscore():
+    assert ny_nycboe._variant(GOV_PATH) == GOV_PATH.replace("_Lieutenant", " Lieutenant")
+    assert ny_nycboe._variant(GOV_PATH.replace(" Governor_", " Governor ")) is None
+
+
+def test_fetch_retries_the_published_file_name(monkeypatch):
+    # The index links "... Governor_Lieutenant Governor ..." and that URL answers 404; the file
+    # the publisher serves has a space there. One retry, then the race parses.
+    monkeypatch.setenv("ELECTION_DATE", "2026-11-03")
+    html = (FIX / "nyc_2026_index.html").read_text(encoding="utf-8")
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        seen.append(url)
+        if "election-results-summary" in url:
+            return httpx.Response(200, text=html)
+        if "00000500000" in url and "Governor_Lieutenant" in url:
+            return httpx.Response(404)
+        if "00000500000" in url and "Governor%20Lieutenant" in url:
+            return httpx.Response(200, content=(FIX / "nyc_2026_gov_citywide.csv").read_bytes())
+        return httpx.Response(404)
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await ny_nycboe.NyNycBoe().fetch([parse("NY GOV")], client)
+
+    got = by_key(asyncio.run(go()))
+    assert set(got) == {"NY GOV"} and got["NY GOV"].total_votes == 2090684
+    assert sum("Governor_Lieutenant" in url for url in seen) == 1
+
+
 @pytest.mark.parametrize(
     "name",
     [
         "Governor/Lieutenant Governor",
         "Governor Lieutenant Governor",
+        "Governor_Lieutenant Governor",
         "Governor and Lieutenant Governor",
     ],
 )

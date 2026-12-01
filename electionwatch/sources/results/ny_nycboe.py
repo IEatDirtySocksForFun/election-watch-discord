@@ -20,6 +20,10 @@ New York City is the whole of five counties (~35% of New York's 2024 vote) but n
 the rest of the state, so every result carries the " (partial: N counties)" suffix. Only
 general elections have single-vote races, so other stages are refused.
 
+The 2026 general election is published the same way: on 2026-12-01 the index listed 203 recap
+files for 2026-11-03 across the six county rows (Citywide plus the five boroughs), and the
+citywide aggregate carried the whole city (Governor/Lieutenant Governor 2,093,411 votes).
+
 Fetching is filtered: the bot's subscription is matched against the contest names in the
 index (`keys`), so tracking one congressional district downloads only its two files.
 """
@@ -80,7 +84,10 @@ def _district(name: str, kind: str) -> str | None:
 
 
 def _clean_contest(name: str) -> str:
-    return re.sub(r"^Citywide\s+|\s+Citywide$", "", name.strip()) or name.strip()
+    # The index spells the joint ticket "Governor_Lieutenant Governor"; the underscore is a
+    # filename artifact, not part of the contest name, so it is shown as a space.
+    cleaned = name.strip().replace("_", " ")
+    return re.sub(r"^Citywide\s+|\s+Citywide$", "", cleaned) or cleaned
 
 
 def race_key(name: str) -> RaceKey:
@@ -212,9 +219,33 @@ async def _index_html(client: httpx.AsyncClient, year: str, current_year: str) -
 
 
 async def _one(client: httpx.AsyncClient, entry: dict, fetched_at: datetime) -> list[RaceResult]:
-    url = HOST + quote(entry["path"])
-    text = await c.get_text(client, url)
+    text = await _download(client, entry["path"])
     return parse_recap(text, county=entry["county"], contest=entry["contest"], fetched_at=fetched_at)
+
+
+def _variant(path: str) -> str | None:
+    """The file name the publisher actually serves, or None when the name holds no underscore.
+
+    On 2026-12-01 the index linked the citywide Governor/Lieutenant Governor recap as
+    `... Governor_Lieutenant Governor Citywide Recap.csv`, which answered 404, while the file is
+    published with a space in that place. Only underscores in the file name are corrected; the
+    `election_results` directory keeps its own underscore and no other change is guessed.
+    """
+    directory, _, name = path.rpartition("/")
+    fixed = name.replace("_", " ")
+    if fixed == name:
+        return None
+    return f"{directory}/{fixed}"
+
+
+async def _download(client: httpx.AsyncClient, path: str) -> str:
+    try:
+        return await c.get_text(client, HOST + quote(path))
+    except SourceUnavailable:
+        alt = _variant(path)
+        if not alt:
+            raise
+        return await c.get_text(client, HOST + quote(alt))
 
 
 @register
