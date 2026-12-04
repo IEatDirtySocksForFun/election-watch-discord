@@ -17,3 +17,17 @@ Trimmed for the fixture: the page is cut from just before the election dropdown 
 the end of the last kept office block, so the ASP.NET scaffolding, the dropdown and
 the category menu are intact while the other office tables are dropped. Vote totals
 are the real primary-night numbers from the SBE page.
+
+Recorded: 2026-12-04. The page was showing the 2026 GENERAL ELECTION (the newest
+election, dropdown value 71); the general-election page is now published.
+
+  general_statewide.html  https://www.elections.il.gov/electionoperations/ElectionVoteTotals.aspx
+                          (default "Federal / Statewide" category; 3 office blocks kept:
+                           US SENATOR, GOVERNOR AND LIEUTENANT GOVERNOR, 1ST CONGRESS)
+
+Trimmed for the fixture: the page is cut at the "Election Results" title and runs
+through the election dropdown and the category menu, then the three kept office
+blocks; the office tables between GOVERNOR and 1ST CONGRESS are dropped. Vote totals
+are the live general-election numbers fetched 2026-12-04. Compared with the October
+primary fixture, each office header here carries an element id before its class
+attribute and the office has no "Download Results" link yet.

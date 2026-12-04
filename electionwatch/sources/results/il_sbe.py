@@ -26,8 +26,8 @@ dropdown. The URL id for an *older* election is an opaque token handed out by an
 ASP.NET postback, so the adapter uses the default page and checks the selected
 election's name. On election night that is the election being tracked; if it is
 not, the adapter reports itself unavailable (and IL_ELECTION_ID can pin the opaque
-ID for a past election: "?ID=<token>"). 2026 general election: the SBE has not
-published that election's page yet (checked 2026-10-27 with the 2026 primary live).
+ID for a past election: "?ID=<token>"). 2026 general election: the SBE published
+that election's page; checked 2026-12-04 with the 2026 GENERAL ELECTION selected.
 """
 
 from __future__ import annotations
