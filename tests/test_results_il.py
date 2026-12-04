@@ -66,6 +66,32 @@ def test_election_label_and_category_links():
     assert all("OfficeType=" in url for url in urls)
 
 
+def test_2026_general_page_is_live_and_parses():
+    html = load("general_statewide.html")
+    assert election_label(html) == "2026 GENERAL ELECTION"
+    assert len(categories(html)) == 2
+    keys = by_key("general_statewide.html")
+    assert set(keys) == {"IL SEN", "IL GOV", "IL-01"}
+    senate = keys["IL SEN"]
+    assert [candidate.name for candidate in senate.candidates][:3] == [
+        "Juliana Stratton",
+        "Don Tracy",
+        "Whitfield Harrington Jr.",
+    ]
+    assert senate.candidates[0].party == "DEM"
+    assert senate.candidates[0].votes == 2627752
+    assert senate.total_votes == 4233584
+    assert keys["IL GOV"].candidates[0].name == "JB Pritzker"
+    assert keys["IL GOV"].candidates[0].votes == 2582134
+    assert keys["IL GOV"].total_votes == 4247575
+    house = keys["IL-01"]
+    assert house.key.level is Level.HOUSE
+    assert house.candidates[0].name == "Jonathan L. Jackson"
+    assert house.candidates[0].votes == 176852
+    assert house.total_votes == 243816
+    assert senate.candidates[0].pct == round(100.0 * 2627752 / 4233584, 2)
+
+
 def test_race_key_mapping():
     assert format_key(race_key("UNITED STATES SENATOR")) == "IL SEN"
     assert format_key(race_key("17TH CONGRESS")) == "IL-17"

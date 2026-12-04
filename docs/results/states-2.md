@@ -17,7 +17,7 @@ state.
 | AL    | —         | no usable statewide feed                                              | not possible (see below)                                                       |
 | AR    | `ar_sos`  | SOS election page → Tally-ENR `FullDataFile.json`                     | verified fixture (2024); 2026 UUID format has no contest names                 |
 | ID    | `id_sos`  | SOS results archive pages (embedded reactable JSON)                   | verified fixture + live run (2024 general)                                     |
-| IL    | `il_sbe`  | SBE `ElectionVoteTotals.aspx` HTML                                    | verified fixture + live run (2026 primary); 2026 general not published yet     |
+| IL    | `il_sbe`  | SBE `ElectionVoteTotals.aspx` HTML                                    | verified fixtures (2026 primary, 2026 general live 2026-12-04)                 |
 | IN    | `in_sos`  | `enr.indianavoters.in.gov/archive/<election>/data/*.json`             | verified fixture + live run (2024 general)                                     |
 | CA    | `ca_sos`  | `media.sos.ca.gov/media/<office>.json`                                | verified fixture                                                               |
 | CT    | `ct_sots` | `ct.elstats.civera.com` search CSV                                    | verified fixture; no 2026 general rows on 2026-11-03                           |
@@ -139,13 +139,17 @@ state.
 - Discovery: the page defaults to the newest election and its election dropdown lists
   every election. The URL id of an _older_ election is an opaque ASP.NET token, so the
   adapter checks the selected election's name against `ELECTIONS` and reports itself
-  unavailable when the tracked election is not the one on screen (2026 general is not
-  published yet, checked 2026-10-27). `IL_ELECTION_ID` pins the opaque id when a past
-  election has to be read.
-- Fixture: 7 office blocks of the 2026 primary "Federal / Statewide" page plus the
-  first two blocks of the "Senate" and "District All" pages.
-- Status: verified fixture; a live run for 2026-03-17 returned `IL SEN`, `IL-01`,
-  `IL SD-02` and `IL HD-01`.
+  unavailable when the tracked election is not the one on screen. On 2026-12-04 the
+  default page showed 2026 GENERAL ELECTION, so the 2026 race is now served.
+  `IL_ELECTION_ID` pins the opaque id when a past election has to be read.
+- Fixtures: 7 office blocks of the 2026 primary "Federal / Statewide" page plus the
+  first two blocks of the "Senate" and "District All" pages; and the live 2026 general
+  "Federal / Statewide" page (US Senate, Governor, 1st Congress) with its dropdown and
+  category menu.
+- Status: verified fixtures; a live run for 2026-03-17 returned `IL SEN`, `IL-01`,
+  `IL SD-02` and `IL HD-01`. A live run on 2026-12-04 for the 2026-11-03 election
+  returned 180 races, including `IL SEN` (Juliana Stratton 4,233,584), `IL GOV`
+  (JB Pritzker 4,247,575) and `IL-01` (Jonathan L. Jackson 243,816).
 
 ---
 
