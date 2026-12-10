@@ -55,3 +55,22 @@ board refreshes while counting, for the tracked election (2026-11-03 general):
 
 All pages carry "Last refreshed: 10/21/2026 11:01:50 PM" (the primary page
 "07/23/2026 11:05:33 AM") and "(0 of 1979 election day precincts reported)".
+
+
+Election-night pages, after counting
+====================================
+
+Fetched 2026-12-10, HTTP 200, text/html. Maryland refreshed the same pages once the count
+finished: every precinct reported, and the Total and Percentage columns carry numbers
+instead of "NR". The pre-counting fixture above is kept as it was; this one records the
+counted format the adapter reads on and after election night.
+
+  2026_general_governor_counted.html
+      https://elections.maryland.gov/elections/2026/general_results/gen_results_2026_1.html
+      Trimmed to the results block: the <h1>, the "Last refreshed" and precinct lines, and
+      the results <table> with its rows byte-for-byte. Site navigation is dropped.
+      "Last refreshed: 12/09/2026 05:01:49 PM", "(1979 of 1979 election day precincts
+      reported)", total row 2,260,605.
+
+The district pages use the same generator; the 2026 general district 1 page (same URL
+family, gen_results_2026_4_1.html) read 317,083 votes for US House on 2026-12-10.
