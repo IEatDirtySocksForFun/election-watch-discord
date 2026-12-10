@@ -79,16 +79,18 @@ statewide executive offices → `XX GOV`, `XX AG`, ... , state legislature → `
 
 ### MD — `md_sbe`
 
-- Two breakdown CSVs per election; rows with `County = 00` are the statewide contests, the
-  rest are county rows (including the legislative districts). The trailing
-  `Congressional District N` / `Legislative District NX` columns are a geographic
-  partition, so summing a row's columns gives that contest's total, and for a district
-  contest the total of its own district.
-- Published with the certified results, **not** on election night; there is no JSON feed
-  and the election-night HTML pages could not be located on the current site (the old
-  `.../results/gen_results/index.html` paths now return the 404 page).
-- The 2026 files (`PG26_*`) are not published yet; the adapter discovers the files by following
-  the `*BreakDown.csv` links on `/elections/archive/2026/election_data`.
+- Two publishers, both read by the adapter. The unofficial election-night count is static
+  HTML at `/elections/<year>/general_results/index.html`: an index of one
+  `gen_results_<year>_<n>[_<district>].html` page per contest (questions use
+  `gen_qresults_*`). Each page carries a Total column, a Percentage column, a
+  "Last refreshed" stamp and a precinct counter. The adapter follows the index and reads
+  those pages while the year's directory exists.
+- The certified breakdown CSVs (`PG26_*BreakDown.csv`, discovered from the archive page) are
+  the fallback when no election-night directory exists for the tracked election; they are
+  published with the certified results, after the count. There is no JSON feed.
+- On 2026-12-10 the 2026 general pages read fully counted (1979 of 1979 precincts
+  reported, Governor / Lt. Governor total 2,260,605, US House district 1 total 317,083);
+  fixture `2026_general_governor_counted.html` records that format.
 - Maryland held no state legislative election in 2024, so the legislative-district path is
   unit-tested via `race_key` but not against a fixture row.
 

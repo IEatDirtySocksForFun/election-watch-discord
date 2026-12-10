@@ -51,6 +51,38 @@ def test_governor_page_before_counting():
     assert gov.source_updated_at == overview["updated_at"]
 
 
+def test_governor_page_after_counting():
+    # Live page 2026-12-10: every precinct reported, the total column carries the vote
+    # count, the percentage column a share, and the winner cell an <img alt="Winner Selected">.
+    page = html("2026_general_governor_counted.html")
+    overview = enr_page_info(page)
+    assert (overview["precincts_reporting"], overview["precincts_total"]) == (1979, 1979)
+    assert overview["updated_at"] == datetime(2026, 12, 9, 22, 1, 49, tzinfo=timezone.utc)
+
+    gov = parse_md_enr(
+        page,
+        fetched_at=AT,
+        office="Governor / Lt. Governor",
+        url="https://elections.maryland.gov/elections/2026/general_results/gen_results_2026_1.html",
+    )
+    assert format_key(gov.key) == "MD GOV"
+    counted = [
+        (candidate.name, candidate.party, candidate.votes, candidate.pct, candidate.winner)
+        for candidate in gov.candidates
+    ]
+    assert counted == [
+        ("Wes Moore and Aruna Miller", "DEM", 1477881, 65.38, True),
+        ("Dan Cox and Rob Krop", "REP", 684056, 30.26, False),
+        ("Andy Ellis and Owen Silverman Andrews", "GRN", 48826, 2.16, False),
+        ("Cathy White and Cathy Permut", "WCP", 43863, 1.94, False),
+        ("Other Write-Ins", None, 5979, 0.26, False),
+    ]
+    # The "Totals" row is dropped; the sum of the candidates matches the page's total.
+    assert gov.total_votes == 2260605
+    assert round(sum(candidate.pct for candidate in gov.candidates), 2) == 100.0
+    assert gov.precincts_reporting == gov.precincts_total == 1979
+
+
 def test_question_row_uses_the_th_cell():
     question = parse_md_enr(html("2026_general_question1.html"), fetched_at=AT, office="Question 1")
     assert format_key(question.key) == "MD LOCAL question-1"
