@@ -1,0 +1,1213 @@
+{
+ "election": {
+  "publicElectionId": null,
+  "electionDate": "2026-11-03",
+  "name": [
+   {
+    "languageId": "en",
+    "text": "2026 November General"
+   },
+   {
+    "languageId": "1",
+    "text": "Elecciones generales de noviembre de 2026"
+   },
+   {
+    "languageId": "2",
+    "text": "2026년 총선거"
+   },
+   {
+    "languageId": "5",
+    "text": "Tổng tuyển cử tháng 11 năm 2026"
+   }
+  ]
+ },
+ "jurisdiction": {
+  "shortName": "virginia"
+ },
+ "ballotItems": [
+  {
+   "id": "01000000-f030-c43d-d69c-08df1fee529a",
+   "parentId": null,
+   "parentJurisdictionName": "",
+   "publishPublicElectionId": "2026-November-General",
+   "relatedIds": null,
+   "name": [
+    {
+     "languageId": "en",
+     "text": "Member, United States Senate"
+    },
+    {
+     "languageId": "1",
+     "text": "Miembro del Senado de los Estados Unidos"
+    },
+    {
+     "languageId": "2",
+     "text": "의원, 미국 상원"
+    },
+    {
+     "languageId": "5",
+     "text": "Thượng nghị sĩ Hoa Kỳ "
+    }
+   ],
+   "voteFor": [
+    {
+     "languageId": "en",
+     "text": "Vote for only one"
+    },
+    {
+     "languageId": "1",
+     "text": "Votar por uno solo"
+    },
+    {
+     "languageId": "2",
+     "text": "1명에만 투표"
+    },
+    {
+     "languageId": "5",
+     "text": "Chỉ bỏ phiếu cho 1"
+    }
+   ],
+   "referendum": [],
+   "turnout": null,
+   "reportingStatus": {
+    "reportingUnits": 133,
+    "totalUnits": 133,
+    "asOf": "2026-12-07T18:16:04.7552794Z",
+    "reportingStatusDetails": null
+   },
+   "voteTotal": 3655383,
+   "underVoteCount": null,
+   "overVoteCount": null,
+   "contestGroupId": null,
+   "contestType": "Candidate",
+   "summaryResults": {
+    "ballotOptions": [
+     {
+      "id": "01000000-f030-c43d-d93c-08df1fee529a",
+      "nativeId": "cs290",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Mark R. Warner"
+       },
+       {
+        "languageId": "1",
+        "text": "Mark R. Warner"
+       },
+       {
+        "languageId": "2",
+        "text": "Mark R. Warner"
+       },
+       {
+        "languageId": "5",
+        "text": "Mark R. Warner"
+       }
+      ],
+      "voteCount": 2251718,
+      "party": {
+       "id": "01000000-f030-c43d-c502-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "1",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "2",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "5",
+         "text": "Democratic"
+        }
+       ],
+       "abbreviation": "D",
+       "standardName": null,
+       "color": "#2039c5",
+       "textColor": "#FFFFFF",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": true
+     },
+     {
+      "id": "01000000-f030-c43d-da9d-08df1fee529a",
+      "nativeId": "cs291",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Bert Mizusawa"
+       },
+       {
+        "languageId": "1",
+        "text": "Bert Mizusawa"
+       },
+       {
+        "languageId": "2",
+        "text": "Bert Mizusawa"
+       },
+       {
+        "languageId": "5",
+        "text": "Bert Mizusawa"
+       }
+      ],
+      "voteCount": 1393864,
+      "party": {
+       "id": "01000000-f030-c43d-c8f4-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Republican"
+        },
+        {
+         "languageId": "1",
+         "text": "Republican"
+        },
+        {
+         "languageId": "2",
+         "text": "Republican"
+        },
+        {
+         "languageId": "5",
+         "text": "Republican"
+        }
+       ],
+       "abbreviation": "R",
+       "standardName": null,
+       "color": "#d92d20",
+       "textColor": "#FFFFFF",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     },
+     {
+      "id": "01000000-f030-c43d-dab3-08df1fee529a",
+      "nativeId": "wi-cc142",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Write-In"
+       },
+       {
+        "languageId": "1",
+        "text": "Votar por un candidato por nombre escrito a mano"
+       },
+       {
+        "languageId": "2",
+        "text": "기재"
+       },
+       {
+        "languageId": "5",
+        "text": "Viết ra"
+       }
+      ],
+      "voteCount": 9801,
+      "party": {
+       "id": null,
+       "name": null,
+       "abbreviation": null,
+       "standardName": null,
+       "color": "#999999",
+       "textColor": null,
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": true,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     }
+    ]
+   },
+   "rankedChoiceSummaryResults": null,
+   "hasBreakdownResults": true,
+   "isCloseRace": false,
+   "partyName": null
+  },
+  {
+   "id": "01000000-f030-c43d-abd6-08df1fee5328",
+   "parentId": null,
+   "parentJurisdictionName": "",
+   "publishPublicElectionId": "2026-November-General",
+   "relatedIds": null,
+   "name": [
+    {
+     "languageId": "en",
+     "text": "Member, House of Representatives (1st District)"
+    },
+    {
+     "languageId": "1",
+     "text": "Miembro de la Cámara de Representantes (Distrito 1)"
+    },
+    {
+     "languageId": "2",
+     "text": "의원, 하원 (제1 지구)"
+    },
+    {
+     "languageId": "5",
+     "text": "Dân biểu Hạ viện (Đơn vị  1)"
+    }
+   ],
+   "voteFor": [
+    {
+     "languageId": "en",
+     "text": "Vote for only one"
+    },
+    {
+     "languageId": "1",
+     "text": "Votar por uno solo"
+    },
+    {
+     "languageId": "2",
+     "text": "1명에만 투표"
+    },
+    {
+     "languageId": "5",
+     "text": "Chỉ bỏ phiếu cho 1"
+    }
+   ],
+   "referendum": [],
+   "turnout": null,
+   "reportingStatus": {
+    "reportingUnits": 18,
+    "totalUnits": 18,
+    "asOf": "2026-12-07T18:16:04.7552794Z",
+    "reportingStatusDetails": null
+   },
+   "voteTotal": 413222,
+   "underVoteCount": null,
+   "overVoteCount": null,
+   "contestGroupId": null,
+   "contestType": "Candidate",
+   "summaryResults": {
+    "ballotOptions": [
+     {
+      "id": "01000000-f030-c43d-ac1b-08df1fee5328",
+      "nativeId": "cs188",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Shannon L. Taylor"
+       },
+       {
+        "languageId": "1",
+        "text": "Shannon L. Taylor"
+       },
+       {
+        "languageId": "2",
+        "text": "Shannon L. Taylor"
+       },
+       {
+        "languageId": "5",
+        "text": "Shannon L. Taylor"
+       }
+      ],
+      "voteCount": 212154,
+      "party": {
+       "id": "01000000-f030-c43d-c502-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "1",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "2",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "5",
+         "text": "Democratic"
+        }
+       ],
+       "abbreviation": "D",
+       "standardName": null,
+       "color": "#2039c5",
+       "textColor": "#FFFFFF",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": true
+     },
+     {
+      "id": "01000000-f030-c43d-ac4c-08df1fee5328",
+      "nativeId": "cs189",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Robert J. \"Rob\" Wittman"
+       },
+       {
+        "languageId": "1",
+        "text": "Robert J. \"Rob\" Wittman"
+       },
+       {
+        "languageId": "2",
+        "text": "Robert J. \"Rob\" Wittman"
+       },
+       {
+        "languageId": "5",
+        "text": "Robert J. \"Rob\" Wittman"
+       }
+      ],
+      "voteCount": 200047,
+      "party": {
+       "id": "01000000-f030-c43d-c8f4-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Republican"
+        },
+        {
+         "languageId": "1",
+         "text": "Republican"
+        },
+        {
+         "languageId": "2",
+         "text": "Republican"
+        },
+        {
+         "languageId": "5",
+         "text": "Republican"
+        }
+       ],
+       "abbreviation": "R",
+       "standardName": null,
+       "color": "#d92d20",
+       "textColor": "#FFFFFF",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     },
+     {
+      "id": "01000000-f030-c43d-ac60-08df1fee5328",
+      "nativeId": "wi-cc90",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Write-In"
+       },
+       {
+        "languageId": "1",
+        "text": "Votar por un candidato por nombre escrito a mano"
+       },
+       {
+        "languageId": "2",
+        "text": "기재"
+       },
+       {
+        "languageId": "5",
+        "text": "Viết ra"
+       }
+      ],
+      "voteCount": 1021,
+      "party": {
+       "id": null,
+       "name": null,
+       "abbreviation": null,
+       "standardName": null,
+       "color": "#999999",
+       "textColor": null,
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": true,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     }
+    ]
+   },
+   "rankedChoiceSummaryResults": null,
+   "hasBreakdownResults": true,
+   "isCloseRace": false,
+   "partyName": null
+  },
+  {
+   "id": "01000000-f030-c43d-fd71-08df1fee52e7",
+   "parentId": null,
+   "parentJurisdictionName": "",
+   "publishPublicElectionId": "2026-November-General",
+   "relatedIds": null,
+   "name": [
+    {
+     "languageId": "en",
+     "text": "Member, House of Representatives (2nd District)"
+    },
+    {
+     "languageId": "1",
+     "text": "Miembro de la Cámara de Representantes (Distrito 2)"
+    },
+    {
+     "languageId": "2",
+     "text": "의원, 하원 (제2 지구)"
+    },
+    {
+     "languageId": "5",
+     "text": "Dân biểu Hạ viện (Đơn vị  2)"
+    }
+   ],
+   "voteFor": [
+    {
+     "languageId": "en",
+     "text": "Vote for only one"
+    },
+    {
+     "languageId": "1",
+     "text": "Votar por uno solo"
+    },
+    {
+     "languageId": "2",
+     "text": "1명에만 투표"
+    },
+    {
+     "languageId": "5",
+     "text": "Chỉ bỏ phiếu cho 1"
+    }
+   ],
+   "referendum": [],
+   "turnout": null,
+   "reportingStatus": {
+    "reportingUnits": 8,
+    "totalUnits": 8,
+    "asOf": "2026-12-07T18:16:04.7552794Z",
+    "reportingStatusDetails": null
+   },
+   "voteTotal": 343528,
+   "underVoteCount": null,
+   "overVoteCount": null,
+   "contestGroupId": null,
+   "contestType": "Candidate",
+   "summaryResults": {
+    "ballotOptions": [
+     {
+      "id": "01000000-f030-c43d-fdbd-08df1fee52e7",
+      "nativeId": "cs268",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Elaine G. Luria"
+       },
+       {
+        "languageId": "1",
+        "text": "Elaine G. Luria"
+       },
+       {
+        "languageId": "2",
+        "text": "Elaine G. Luria"
+       },
+       {
+        "languageId": "5",
+        "text": "Elaine G. Luria"
+       }
+      ],
+      "voteCount": 182933,
+      "party": {
+       "id": "01000000-f030-c43d-c502-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "1",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "2",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "5",
+         "text": "Democratic"
+        }
+       ],
+       "abbreviation": "D",
+       "standardName": null,
+       "color": "#2039c5",
+       "textColor": "#FFFFFF",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": true
+     },
+     {
+      "id": "01000000-f030-c43d-fdea-08df1fee52e7",
+      "nativeId": "cs269",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Jen A. Kiggans"
+       },
+       {
+        "languageId": "1",
+        "text": "Jen A. Kiggans"
+       },
+       {
+        "languageId": "2",
+        "text": "Jen A. Kiggans"
+       },
+       {
+        "languageId": "5",
+        "text": "Jen A. Kiggans"
+       }
+      ],
+      "voteCount": 152130,
+      "party": {
+       "id": "01000000-f030-c43d-c8f4-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Republican"
+        },
+        {
+         "languageId": "1",
+         "text": "Republican"
+        },
+        {
+         "languageId": "2",
+         "text": "Republican"
+        },
+        {
+         "languageId": "5",
+         "text": "Republican"
+        }
+       ],
+       "abbreviation": "R",
+       "standardName": null,
+       "color": "#d92d20",
+       "textColor": "#FFFFFF",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     },
+     {
+      "id": "01000000-f030-c43d-fdfc-08df1fee52e7",
+      "nativeId": "cs270",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Geral D. \"Bishop\" Staten"
+       },
+       {
+        "languageId": "1",
+        "text": "Geral D. \"Bishop\" Staten"
+       },
+       {
+        "languageId": "2",
+        "text": "Geral D. \"Bishop\" Staten"
+       },
+       {
+        "languageId": "5",
+        "text": "Geral D. \"Bishop\" Staten"
+       }
+      ],
+      "voteCount": 3137,
+      "party": {
+       "id": "01000000-f030-c43d-ca0f-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Independent"
+        },
+        {
+         "languageId": "1",
+         "text": "Independent"
+        },
+        {
+         "languageId": "2",
+         "text": "Independent"
+        },
+        {
+         "languageId": "5",
+         "text": "Independent"
+        }
+       ],
+       "abbreviation": "I",
+       "standardName": null,
+       "color": "#f79009",
+       "textColor": "#000000",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     },
+     {
+      "id": "01000000-f030-c43d-fe0d-08df1fee52e7",
+      "nativeId": "cs271",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "J. Matt Baker"
+       },
+       {
+        "languageId": "1",
+        "text": "J. Matt Baker"
+       },
+       {
+        "languageId": "2",
+        "text": "J. Matt Baker"
+       },
+       {
+        "languageId": "5",
+        "text": "J. Matt Baker"
+       }
+      ],
+      "voteCount": 4913,
+      "party": {
+       "id": "01000000-f030-c43d-ca0f-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Independent"
+        },
+        {
+         "languageId": "1",
+         "text": "Independent"
+        },
+        {
+         "languageId": "2",
+         "text": "Independent"
+        },
+        {
+         "languageId": "5",
+         "text": "Independent"
+        }
+       ],
+       "abbreviation": "I",
+       "standardName": null,
+       "color": "#f79009",
+       "textColor": "#000000",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     },
+     {
+      "id": "01000000-f030-c43d-fe27-08df1fee52e7",
+      "nativeId": "wi-cc134",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Write-In"
+       },
+       {
+        "languageId": "1",
+        "text": "Votar por un candidato por nombre escrito a mano"
+       },
+       {
+        "languageId": "2",
+        "text": "기재"
+       },
+       {
+        "languageId": "5",
+        "text": "Viết ra"
+       }
+      ],
+      "voteCount": 415,
+      "party": {
+       "id": null,
+       "name": null,
+       "abbreviation": null,
+       "standardName": null,
+       "color": "#999999",
+       "textColor": null,
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": true,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     }
+    ]
+   },
+   "rankedChoiceSummaryResults": null,
+   "hasBreakdownResults": true,
+   "isCloseRace": false,
+   "partyName": null
+  },
+  {
+   "id": "01000000-f030-c43d-73f4-08df1fee5331",
+   "parentId": null,
+   "parentJurisdictionName": "",
+   "publishPublicElectionId": "2026-November-General",
+   "relatedIds": null,
+   "name": [
+    {
+     "languageId": "en",
+     "text": "Member, House of Delegates (20th District)"
+    },
+    {
+     "languageId": "1",
+     "text": "Miembro de la Cámara de Delegados (Distrito 20)"
+    },
+    {
+     "languageId": "2",
+     "text": "일원, 대의원 (20지구)"
+    },
+    {
+     "languageId": "5",
+     "text": "Thành viên, Hạ viện Virginia (Quận 20)"
+    }
+   ],
+   "voteFor": [
+    {
+     "languageId": "en",
+     "text": "Vote for only one"
+    },
+    {
+     "languageId": "1",
+     "text": "Votar por uno solo"
+    },
+    {
+     "languageId": "2",
+     "text": "1명에만 투표"
+    },
+    {
+     "languageId": "5",
+     "text": "Chỉ bỏ phiếu cho 1"
+    }
+   ],
+   "referendum": [],
+   "turnout": null,
+   "reportingStatus": {
+    "reportingUnits": 3,
+    "totalUnits": 3,
+    "asOf": "2026-12-07T18:16:04.7552794Z",
+    "reportingStatusDetails": null
+   },
+   "voteTotal": 24029,
+   "underVoteCount": null,
+   "overVoteCount": null,
+   "contestGroupId": null,
+   "contestType": "Candidate",
+   "summaryResults": {
+    "ballotOptions": [
+     {
+      "id": "01000000-f030-c43d-744e-08df1fee5331",
+      "nativeId": "cs250",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Sonia Ruth Vasquez Luna"
+       },
+       {
+        "languageId": "1",
+        "text": "Sonia Ruth Vasquez Luna"
+       },
+       {
+        "languageId": "2",
+        "text": "Sonia Ruth Vasquez Luna"
+       },
+       {
+        "languageId": "5",
+        "text": "Sonia Ruth Vasquez Luna"
+       }
+      ],
+      "voteCount": 16825,
+      "party": {
+       "id": "01000000-f030-c43d-c502-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "1",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "2",
+         "text": "Democratic"
+        },
+        {
+         "languageId": "5",
+         "text": "Democratic"
+        }
+       ],
+       "abbreviation": "D",
+       "standardName": null,
+       "color": "#2039c5",
+       "textColor": "#FFFFFF",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": true
+     },
+     {
+      "id": "01000000-f030-c43d-7515-08df1fee5331",
+      "nativeId": "cs251",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Nathaniel \"Nate\" Fritzen"
+       },
+       {
+        "languageId": "1",
+        "text": "Nathaniel \"Nate\" Fritzen"
+       },
+       {
+        "languageId": "2",
+        "text": "Nathaniel \"Nate\" Fritzen"
+       },
+       {
+        "languageId": "5",
+        "text": "Nathaniel \"Nate\" Fritzen"
+       }
+      ],
+      "voteCount": 7150,
+      "party": {
+       "id": "01000000-f030-c43d-c8f4-08df1fee529a",
+       "name": [
+        {
+         "languageId": "en",
+         "text": "Republican"
+        },
+        {
+         "languageId": "1",
+         "text": "Republican"
+        },
+        {
+         "languageId": "2",
+         "text": "Republican"
+        },
+        {
+         "languageId": "5",
+         "text": "Republican"
+        }
+       ],
+       "abbreviation": "R",
+       "standardName": null,
+       "color": "#d92d20",
+       "textColor": "#FFFFFF",
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     },
+     {
+      "id": "01000000-f030-c43d-752c-08df1fee5331",
+      "nativeId": "wi-cc124",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Write-In"
+       },
+       {
+        "languageId": "1",
+        "text": "Votar por un candidato por nombre escrito a mano"
+       },
+       {
+        "languageId": "2",
+        "text": "기재"
+       },
+       {
+        "languageId": "5",
+        "text": "Viết ra"
+       }
+      ],
+      "voteCount": 54,
+      "party": {
+       "id": null,
+       "name": null,
+       "abbreviation": null,
+       "standardName": null,
+       "color": "#999999",
+       "textColor": null,
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": true,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     }
+    ]
+   },
+   "rankedChoiceSummaryResults": null,
+   "hasBreakdownResults": true,
+   "isCloseRace": false,
+   "partyName": null
+  },
+  {
+   "id": "01000000-f030-c43d-0679-08df1fee5349",
+   "parentId": null,
+   "parentJurisdictionName": "",
+   "publishPublicElectionId": "2026-November-General",
+   "relatedIds": null,
+   "name": [
+    {
+     "languageId": "en",
+     "text": "Recorder - Belle Haven (Town of Belle Haven)"
+    },
+    {
+     "languageId": "1",
+     "text": "Registrador - Belle Haven (localidad de Belle Haven)"
+    },
+    {
+     "languageId": "2",
+     "text": "기록 계원- Belle Haven (Belle Haven 타운)"
+    },
+    {
+     "languageId": "5",
+     "text": "Quản thủ Hồ sơ - Belle Haven (Thị trấn Belle Haven)"
+    }
+   ],
+   "voteFor": [
+    {
+     "languageId": "en",
+     "text": "Vote for only one"
+    },
+    {
+     "languageId": "1",
+     "text": "Votar por uno solo"
+    },
+    {
+     "languageId": "2",
+     "text": "1명에만 투표"
+    },
+    {
+     "languageId": "5",
+     "text": "Chỉ bỏ phiếu cho 1"
+    }
+   ],
+   "referendum": [],
+   "turnout": null,
+   "reportingStatus": {
+    "reportingUnits": 2,
+    "totalUnits": 2,
+    "asOf": "2026-12-07T18:16:04.7552794Z",
+    "reportingStatusDetails": null
+   },
+   "voteTotal": 36,
+   "underVoteCount": null,
+   "overVoteCount": null,
+   "contestGroupId": null,
+   "contestType": "Candidate",
+   "summaryResults": {
+    "ballotOptions": [
+     {
+      "id": "01000000-3d7d-e177-5600-08df427c5cae",
+      "nativeId": "JonathonE.Kilmon-1-",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Jonathon E. Kilmon"
+       },
+       {
+        "languageId": "1",
+        "text": "Jonathon E. Kilmon"
+       },
+       {
+        "languageId": "2",
+        "text": "Jonathon E. Kilmon"
+       },
+       {
+        "languageId": "5",
+        "text": "Jonathon E. Kilmon"
+       }
+      ],
+      "voteCount": 18,
+      "party": {
+       "id": null,
+       "name": null,
+       "abbreviation": null,
+       "standardName": null,
+       "color": "#999999",
+       "textColor": null,
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": true,
+      "isQualifiedWriteIn": true,
+      "isWinner": true
+     },
+     {
+      "id": "01000000-f030-c43d-0735-08df1fee5349",
+      "nativeId": "wi-cc291",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Write-In"
+       },
+       {
+        "languageId": "1",
+        "text": "Votar por un candidato por nombre escrito a mano"
+       },
+       {
+        "languageId": "2",
+        "text": "기재"
+       },
+       {
+        "languageId": "5",
+        "text": "Viết ra"
+       }
+      ],
+      "voteCount": 18,
+      "party": {
+       "id": null,
+       "name": null,
+       "abbreviation": null,
+       "standardName": null,
+       "color": "#999999",
+       "textColor": null,
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": true,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     }
+    ]
+   },
+   "rankedChoiceSummaryResults": null,
+   "hasBreakdownResults": true,
+   "isCloseRace": true,
+   "partyName": null
+  },
+  {
+   "id": "01000000-f030-c43d-2e5b-08df1fee534b",
+   "parentId": null,
+   "parentJurisdictionName": "",
+   "publishPublicElectionId": "2026-November-General",
+   "relatedIds": null,
+   "name": [
+    {
+     "languageId": "en",
+     "text": "Proposed Constitutional Amendment Question 1"
+    },
+    {
+     "languageId": "1",
+     "text": "Enmienda constitucional propuesta n.º 1"
+    },
+    {
+     "languageId": "2",
+     "text": "헌법 개정안 제1호"
+    },
+    {
+     "languageId": "5",
+     "text": "Đề xuất sửa đổi Hiến pháp số 1"
+    }
+   ],
+   "voteFor": [
+    {
+     "languageId": "en",
+     "text": "Vote for only one"
+    },
+    {
+     "languageId": "1",
+     "text": "Votar por uno solo"
+    },
+    {
+     "languageId": "2",
+     "text": "1명에만 투표"
+    },
+    {
+     "languageId": "5",
+     "text": "Chỉ bỏ phiếu cho 1"
+    }
+   ],
+   "referendum": [],
+   "turnout": null,
+   "reportingStatus": {
+    "reportingUnits": 133,
+    "totalUnits": 133,
+    "asOf": "2026-12-07T18:16:04.7552794Z",
+    "reportingStatusDetails": null
+   },
+   "voteTotal": 3595279,
+   "underVoteCount": null,
+   "overVoteCount": null,
+   "contestGroupId": null,
+   "contestType": "BallotMeasure",
+   "summaryResults": {
+    "ballotOptions": [
+     {
+      "id": "01000000-f030-c43d-2f3f-08df1fee534b",
+      "nativeId": "bms1361",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "Yes"
+       },
+       {
+        "languageId": "1",
+        "text": "Sí"
+       },
+       {
+        "languageId": "2",
+        "text": "예"
+       },
+       {
+        "languageId": "5",
+        "text": "Đúng"
+       }
+      ],
+      "voteCount": 2260197,
+      "party": {
+       "id": null,
+       "name": null,
+       "abbreviation": null,
+       "standardName": null,
+       "color": "#999999",
+       "textColor": null,
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": true
+     },
+     {
+      "id": "01000000-f030-c43d-2f52-08df1fee534b",
+      "nativeId": "bms1423",
+      "name": [
+       {
+        "languageId": "en",
+        "text": "No"
+       },
+       {
+        "languageId": "1",
+        "text": "No"
+       },
+       {
+        "languageId": "2",
+        "text": "아니요"
+       },
+       {
+        "languageId": "5",
+        "text": "Không"
+       }
+      ],
+      "voteCount": 1335082,
+      "party": {
+       "id": null,
+       "name": null,
+       "abbreviation": null,
+       "standardName": null,
+       "color": "#999999",
+       "textColor": null,
+       "showInPublicResultsFilters": null
+      },
+      "isWriteIn": false,
+      "isQualifiedWriteIn": false,
+      "isWinner": false
+     }
+    ]
+   },
+   "rankedChoiceSummaryResults": null,
+   "hasBreakdownResults": true,
+   "isCloseRace": false,
+   "partyName": null
+  }
+ ]
+}

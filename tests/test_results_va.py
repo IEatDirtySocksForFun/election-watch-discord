@@ -77,6 +77,36 @@ def test_zero_votes_before_election_day():
     assert senate.source_updated_at == datetime(2026, 10, 26, 22, 53, 33, tzinfo=timezone.utc)
 
 
+def test_2026_general_complete_count():
+    senate = by_key(parsed("2026_general_counted.json"))["VA SEN"]
+    assert senate.title == "Member, United States Senate"
+    assert senate.total_votes == 3655383  # voteTotal, write-in included
+    assert senate.precincts_reporting == senate.precincts_total == 133
+    assert senate.expected_vote_pct == 100.0
+    assert senate.source_updated_at == datetime(2026, 12, 7, 18, 16, 4, tzinfo=timezone.utc)
+    winner = senate.candidates[0]
+    assert winner.name == "Mark R. Warner"
+    assert winner.party == "DEM"
+    assert winner.votes == 2251718
+    assert winner.pct == 61.6
+    assert winner.winner is True
+    assert senate.candidates[-1].party == "WRI" and senate.candidates[-1].votes == 9801
+
+
+def test_2026_general_complete_count_other_contests():
+    got = by_key(parsed("2026_general_counted.json"))
+    assert len(got) == 6
+    first = got["VA-01"]
+    assert first.precincts_reporting == first.precincts_total == 18
+    assert first.candidates[0].name == "Shannon L. Taylor"
+    assert len(got["VA-02"].candidates) == 5  # two independents plus the write-in line
+    assert got["VA-02"].candidates[2].party == "IND"
+    assert got["VA HD-20"].key.level is Level.STATE  # special election
+    assert got["VA HD-20"].total_votes == 24029
+    assert "VA LOCAL recorder-belle-haven-town-of-belle-haven" in got
+    assert "VA LOCAL proposed-constitutional-amendment-question-1" in got
+
+
 def test_race_key_mapping():
     assert format_key(race_key("Member, United States Senate")) == "VA SEN"
     assert format_key(race_key("Governor")) == "VA GOV"
