@@ -8,7 +8,7 @@ Tests never touch the network.
 | State | Adapter    | Feed                                                                                                | Status                                                                                                                                                                       |
 | ----- | ---------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OH    | `oh_sos`   | https://liveresults.ohiosos.gov/Api/v1/Contest/                                                     | **verified fixture** — 2026 general live on 2026-11-03 (count under way); contest ids published                                                                              |
-| VA    | `va_elect` | https://enr.elections.virginia.gov/results/public/api/elections/virginia/2026-November-General/data | **verified fixture** — 2025 general and 2026 general; 2026 id pinned in `ELECTIONS` (jurisdiction listing 404s since 2026-10-27)                                             |
+| VA    | `va_elect` | https://enr.elections.virginia.gov/results/public/api/elections/virginia/2026-November-General/data | **verified fixture** — 2025 general, 2026 general pre-election and 2026 complete count (`asOf` 2026-12-07); 2026 id pinned in `ELECTIONS` (listing still 404s on 2026-12-10) |
 | NE    | `ne_sos`   | https://electionresults.nebraska.gov/resultsSW.aspx?type=SW\|CG\|LD\|...                            | **verified fixture** — 2026 general (pre-election, 0 votes); HTML scraper, opt-in                                                                                            |
 | CO    | `co_sos`   | https://results.enr.clarityelections.com/CO/                                                        | **verified fixture** — 2024 general and 2026 general live (id 127407, 302 contests); discovery implemented                                                                   |
 | IA    | `ia_sos`   | https://results.enr.clarityelections.com/IA/                                                        | **verified fixture** — 2024 general and 2026 general (id 127077); live count on 2026-11-03; the id is discovered by date from `IA/elections.json`                            |
@@ -77,6 +77,11 @@ House of Representatives (nnth District)` -> `VA-nn`, `U.S. Senate` -> `VA SEN`;
   offices, constitutional amendments and ballot questions -> LOCAL slugs.
 - `reportingStatus.asOf` becomes `source_updated_at`; the authoritative timestamp lives in
   a `statistics` block that is not polled.
+- The 2026 general endpoint filled in after election day: on 2026-12-10 it returned all 32
+  contests at their full precinct totals (Senate 3,655,383 votes, 133/133 precincts), saved
+  as `2026_general_counted.json`. The item shape gained `referendum`, `hasBreakdownResults`,
+  `crossCounties` and a per-option `groupResults` block; the parser ignores all four, so no
+  code change was needed.
 
 ---
 
