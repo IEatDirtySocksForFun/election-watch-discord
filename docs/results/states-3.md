@@ -3,8 +3,9 @@
 Every adapter below registers itself through `@register` in
 `electionwatch.sources.results.<module>`.
 
-Seven states have an implemented adapter (KS, LA, MD, MS, MT, ND and NM). The other four have
-no usable statewide adapter; the notes below explain why.
+Seven states have an implemented adapter (KS, LA, MD, MS, MT, ND and NM); Kansas has a second,
+opt-in adapter for the certified precinct-workbook archive. The other four have no usable
+statewide adapter; the notes below explain why.
 
 - [Summary](#summary)
 - [Notes per state](#notes-per-state)
@@ -16,19 +17,19 @@ no usable statewide adapter; the notes below explain why.
 
 ## Summary
 
-| State | Adapter        | Feed                                                                                                                          | Status                                                                                                                                                          |
-| ----- | -------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| KS    | `ks_sos` (new) | `https://www.sos.ks.gov/ent/{national,statewide,ks-house,ks-senate,ks-boe,judicial,constitutional}.html`                      | HTML parser, `scrape=True`, enabled. Verified against the live 2026 general pages (2024 general HTML is not published) and the 2026 primary.                    |
-| KY    | —              | `https://vrsws.sos.ky.gov/liveresults/`                                                                                       | Not possible: HTTP 403 "KY SBE Acceptable Use Policy" access gate.                                                                                              |
-| LA    | `la_sos` (new) | `https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=<YYYYMMDD>/{RacesCandidates,Votes}_Multiparish.htm` | Verified fixture (2024 general with counts, 2026 general race list).                                                                                            |
-| MA    | —              | `https://electionstats.state.ma.us/` (PD43+)                                                                                  | Not implemented: no election-night feed at all; certified per-election CSVs only. See below.                                                                    |
-| MD    | `md_sbe` (new) | `https://elections.maryland.gov/elections/archive/<YYYY>/election_data/PG<YY>_{Congressional,Legislative}BreakDown.csv`       | Verified fixture (2024 general). Certified files, published after the count.                                                                                    |
-| MO    | —              | `https://enr.sos.mo.gov/`                                                                                                     | Not possible: Cloudflare bot challenge (`cf-mitigated: challenge`).                                                                                             |
-| MS    | `ms_sos` (new) | `https://www.sos.ms.gov/elections/electionresults/<YYYY>ElectionRecapSheets.csv`                                              | Verified fixture (2024 general). Certified recap, published after the count.                                                                                    |
-| MT    | `mt_sos`       | `electionresults.mt.gov/resultsSW.aspx`                                                                                       | Statewide adapter added through the alternate endpoint in [alt-c.md](alt-c.md); the main site is Cloudflare-blocked.                                            |
-| ND    | `nd_enr` (new) | `https://api.resultsnd.sos.nd.gov/Contest/GetContestResults?cId=north-dakota&electionID=348&contestType={SW,LEG}`             | JSON API, enabled. Verified against the live 2026 general (0 of 358 precincts, 0 votes) and the finished 2026 primary count. `nd_sos` (2024 archive) is opt-in. |
-| NJ    | —              | `https://www.nj.gov/state/elections/election-results.shtml`                                                                   | Not possible: PDF only (statewide and per-county PDFs), no CSV/JSON/XLSX.                                                                                       |
-| NM    | `nm_sos` (new) | `https://electionresults.sos.nm.gov/resultsSW.aspx?text=All&type={FED,LGX}&map=CTY`                                           | HTML parser, `scrape=True`, enabled. Structure verified on the live 2026 general pages (0 of 2204 precincts at capture); no archived 2024 page exists.          |
+| State | Adapter                                | Feed                                                                                                                                                                                                           | Status                                                                                                                                                                                                                                                          |
+| ----- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| KS    | `ks_sos` (new), `ks_official` (opt-in) | `https://www.sos.ks.gov/ent/{national,statewide,ks-house,ks-senate,ks-boe,judicial,constitutional}.html`; `https://sos.ks.gov/elections/<YY>elec/<YYYY>-General-Election-<Office>-Precinct-Level-Results.xlsx` | HTML parser, `scrape=True`, enabled. Verified against the live 2026 general pages (2024 general HTML is not published) and the 2026 primary. `ks_official` reads the certified precinct workbooks; opt-in because the archive is published after certification. |
+| KY    | —                                      | `https://vrsws.sos.ky.gov/liveresults/`                                                                                                                                                                        | Not possible: HTTP 403 "KY SBE Acceptable Use Policy" access gate.                                                                                                                                                                                              |
+| LA    | `la_sos` (new)                         | `https://voterportal.sos.la.gov/ElectionResults/ElectionResults/Data?blob=<YYYYMMDD>/{RacesCandidates,Votes}_Multiparish.htm`                                                                                  | Verified fixture (2024 general with counts, 2026 general race list).                                                                                                                                                                                            |
+| MA    | —                                      | `https://electionstats.state.ma.us/` (PD43+)                                                                                                                                                                   | Not implemented: no election-night feed at all; certified per-election CSVs only. See below.                                                                                                                                                                    |
+| MD    | `md_sbe` (new)                         | `https://elections.maryland.gov/elections/archive/<YYYY>/election_data/PG<YY>_{Congressional,Legislative}BreakDown.csv`                                                                                        | Verified fixture (2024 general). Certified files, published after the count.                                                                                                                                                                                    |
+| MO    | —                                      | `https://enr.sos.mo.gov/`                                                                                                                                                                                      | Not possible: Cloudflare bot challenge (`cf-mitigated: challenge`).                                                                                                                                                                                             |
+| MS    | `ms_sos` (new)                         | `https://www.sos.ms.gov/elections/electionresults/<YYYY>ElectionRecapSheets.csv`                                                                                                                               | Verified fixture (2024 general). Certified recap, published after the count.                                                                                                                                                                                    |
+| MT    | `mt_sos`                               | `electionresults.mt.gov/resultsSW.aspx`                                                                                                                                                                        | Statewide adapter added through the alternate endpoint in [alt-c.md](alt-c.md); the main site is Cloudflare-blocked.                                                                                                                                            |
+| ND    | `nd_enr` (new)                         | `https://api.resultsnd.sos.nd.gov/Contest/GetContestResults?cId=north-dakota&electionID=348&contestType={SW,LEG}`                                                                                              | JSON API, enabled. Verified against the live 2026 general (0 of 358 precincts, 0 votes) and the finished 2026 primary count. `nd_sos` (2024 archive) is opt-in.                                                                                                 |
+| NJ    | —                                      | `https://www.nj.gov/state/elections/election-results.shtml`                                                                                                                                                    | Not possible: PDF only (statewide and per-county PDFs), no CSV/JSON/XLSX.                                                                                                                                                                                       |
+| NM    | `nm_sos` (new)                         | `https://electionresults.sos.nm.gov/resultsSW.aspx?text=All&type={FED,LGX}&map=CTY`                                                                                                                            | HTML parser, `scrape=True`, enabled. Structure verified on the live 2026 general pages (0 of 2204 precincts at capture); no archived 2024 page exists.                                                                                                          |
 
 All adapters map US Senate → `XX SEN`, US House → `XX-DD` (at-large → `XX-AL`), Governor and
 statewide executive offices → `XX GOV`, `XX AG`, ... , state legislature → `XX SD-DD` /
@@ -64,6 +65,36 @@ statewide executive offices → `XX GOV`, `XX AG`, ... , state legislature → `
   `ks-senate.html` tab; the tab list is read from the page, so no code change was needed.
   `ks-boe.html` still answered with the August primary page and is skipped as stale until
   the state updates it.
+
+#### Certified archive — `ks_official` (opt-in)
+
+- After certification the SOS publishes `2026-General-Election-Official-Vote-Totals.pdf` and
+  seven precinct-level workbooks under `https://sos.ks.gov/elections/26elec/`, one per office
+  (Senate, House, Governor, Secretary of State, Attorney General, State Treasurer, Commissioner
+  of Insurance). The workbooks are the machine-readable copy; the adapter discovers them from
+  `election-results.html`, so a renamed file does not need a code change.
+- The workbooks are not flat. Sheet 1 is a County/Precinct/Race/Candidate/Party/Votes table for
+  101 counties (3,021 precincts); Johnson, Sedgwick, Shawnee and Wyandotte each sit on a separate
+  sheet with one column per candidate and a `COUNTY TOTALS` row. Statewide figures are sheet 1
+  plus those four totals rows. The Johnson sheet answers `REDACTED` for some precinct cells, so
+  only the totals row is complete for that county.
+- County totals are matched to candidates by surname, never by column position: the sheets do not
+  use sheet 1's candidate order (Senate: sheet 1 Hamilton/Marshall/Graham, county sheets
+  Graham/Hamilton/Marshall), and Sedgwick and Wyandotte offset the label row. A totals row that
+  cannot be matched one-to-one, a duplicate surname, or a missing `COUNTY TOTALS` row rejects the
+  workbook instead of reporting half a count.
+- The Wyandotte House sheet carries the 2nd and 3rd district columns side by side; a precinct row
+  counts for the district with the larger vote sum across that race's columns. The four district
+  precinct counts therefore add up to the statewide count instead of double-counting Wyandotte.
+- The certified PDF is authoritative where a one-vote difference appears: the workbooks show
+  562,368 for Holscher, 112,473 for Coover, 526,061 for Day, 489,754 for Luengo, 563,795 for Mann
+  and 523,536 for Sykes, each one above the PDF; every other candidate reconciles exactly. The
+  adapter reports the workbook figures.
+- `enabled_by_default = False`: the archive appears weeks after the count and the seven workbooks
+  are about 2.6 MB, so it is opt-in with `EW_ENABLED_SOURCES=ks_official`. `ks_sos` stays the
+  election-night adapter.
+- Verified against the live 2026 general workbooks fetched 2026-12-11; fixtures in
+  `tests/fixtures/ks_official/`.
 
 ### LA — `la_sos`
 
@@ -200,12 +231,13 @@ scraped unreliably.
 ```bash
 pytest -q \
     tests/test_results_la.py tests/test_results_ms.py tests/test_results_ks.py \
-    tests/test_results_nd_enr.py tests/test_results_nd.py tests/test_results_md.py \
-    tests/test_results_nm.py
+    tests/test_results_ks_official.py tests/test_results_nd_enr.py \
+    tests/test_results_nd.py tests/test_results_md.py tests/test_results_nm.py
 ```
 
-Fixtures live in `tests/fixtures/<adapter>/<ST>/` with a `README.txt` recording the URLs,
-the capture date and exactly what was trimmed.
+Fixtures live in `tests/fixtures/<adapter>/` (a state subdirectory where one adapter covers
+several states) with a `README.txt` recording the URLs, the capture date and exactly what was
+trimmed.
 
 ---
 

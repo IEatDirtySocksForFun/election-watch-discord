@@ -17,6 +17,7 @@ One module per feed family; each registers a `ResultsSource` in
     ct_ems            Connecticut Secretary of the State EMS static JSON (opt-in)
     ia_sos            Iowa Secretary of State Clarity feed
     ks_sos            Kansas Secretary of State HTML results pages
+    ks_official       Kansas Secretary of State certified precinct XLSX workbooks (opt-in)
     la_sos            Louisiana Secretary of State graphical-results JSON blobs
     md_sbe            Maryland State Board of Elections: unofficial election-night pages,
                       with the certified breakdown CSVs as the fallback
