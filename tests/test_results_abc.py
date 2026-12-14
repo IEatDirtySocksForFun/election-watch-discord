@@ -67,6 +67,26 @@ def test_parse_2026_election_morning_payload():
     assert "texas-county-senate-election-results-2026" in (sen.url or "")
 
 
+def test_parse_2026_live_payload():
+    # 2026 general after counting: votes and percentages populated, reporting at 100%.
+    results = parse_abc_results(_load("2026-tx-senate-live.html"), fetched_at=NOW)
+    assert len(results) == 1
+    sen = results[0]
+    assert sen.key == TX_SEN
+    assert sen.expected_vote_pct == 100
+    assert sen.total_votes == 9924933
+    assert sen.source_updated_at == datetime(2026, 12, 9, 20, 58, 35, 833000, tzinfo=timezone.utc)
+    assert "texas-county-senate-election-results-2026" in (sen.url or "")
+    assert [(candidate.name, candidate.party, candidate.votes, candidate.pct) for candidate in sen.candidates] == [
+        ("James Talarico", "DEM", 5469631, 55),
+        ("Ken Paxton", "REP", 4264317, 43),
+        ("Ted Brown", "OTH", 190985, 2),
+    ]
+    # The feed carries winner: true for the leading candidate; the adapter keeps that
+    # outlet projection out of official results.
+    assert [candidate.winner for candidate in sen.candidates] == [False, False, False]
+
+
 def test_registered_off_by_default():
     load_all()
     assert REGISTRY["results"]["abc_results"] is ABCResultsSource

@@ -81,7 +81,7 @@ source.
 | ------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
 | `fox_results` | **OK in all 16 states**: 2026 candidates listed at 0 votes                                           | OK; but TX-01 read 0 votes and NY/WI House rows were missing in the 2024 archive | Senate, Governor, US House only | state level; Fox's file also has `county_level_results` for statewide races, which the adapter does not read | the only fallback with 2026 Senate, Governor and House files today. Recommended.                   |
 | `cbs_results` | EMPTY (2026 path not live yet)                                                                       | OK, full statewide totals                                                        | Sen/Gov/House                   | `pctIn` = expected vote                                                                                      | confirm the 2026 path on election morning (source-sweep §5)                                        |
-| `abc_results` | **OK in all 50 states**: 2026 candidate lists at 0 votes (2026-11-03)                                | OK                                                                               | Sen/Gov/House                   | expected vote %                                                                                              | the widget host answers 301 to `abcnews.com`; the adapter follows redirects                        |
+| `abc_results` | **OK in all 50 states**: 2026 results counted, reporting at 100% (2026-12-14)                        | OK                                                                               | Sen/Gov/House                   | expected vote %                                                                                              | the widget host answers 301 to `abcnews.com`; the adapter follows redirects                        |
 | `cnn_results` | **2026 Senate files answer at 0 votes** (TX, GA, NC, MI on 2026-11-01); Governor and House codes 404 | —                                                                                | Senate so far                   | `percentReporting` = 0 before polls open                                                                     | the 406 to this host recorded on 2026-10-27 no longer comes back; keep to the shared 10/min budget |
 | `nbc_results` | **2026 Senate, Governor and House files answer at 0 votes, every state** (2026-11-03)                | 403                                                                              | Senate, Governor, US House      | `percentIn` = expected vote; per-race page taken from the feed's `href`                                      | 403 in the earlier checks, then empty until 2026-11-03; keep to the shared 10/min budget           |
 
@@ -117,6 +117,15 @@ including the at-large House rows (AK, DE, ND, SD, VT, WY). The payload shape is
 **301** to `abcnews.com`, and the bot's client does not follow redirects, so the adapter now
 asks for them on every request; before that change it parsed the redirect page and returned
 nothing.
+
+Re-checked on 2026-12-14: `abc_results` answers **200** for all 50 states with counted 2026
+results (for example TX Senate reporting 100%, 5,469,631 votes for James Talarico and
+4,264,317 for Ken Paxton). The payload keys are unchanged from the 2026-11-03 fixture; the
+leading candidate now carries `winner: true` and `result.severity` is `"win"`, both still
+ignored by the results parser so outlet projections stay out of official results. Coverage is
+unchanged: Senate, Governor and House in all 50 states. A live fixture
+(`tests/fixtures/abc_results/2026-tx-senate-live.html`) and test were added; the adapter
+needed no code change.
 
 ---
 
