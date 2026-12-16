@@ -149,18 +149,20 @@ _ABBREV = {
     "BOE": "BOARD OF EDUCATION",
     "COMM": "COMMISSIONER",
     "UNEXP": "UNEXPIRED TERM",
+    "UNEXPI": "UNEXPIRED TERM",  # Fort Bend truncates the 2026 label
+    "UNEX": "UNEXPIRED",  # El Paso writes "Unex Term"
     "SUPERME": "SUPREME",  # Hood County's own typo, 2024
 }
 
-_HOUSE = re.compile(r"^(?:UNITED STATES|US|U\.S\.) REPRESENTATIVE,?\s*(?:DISTRICT|DIST\.?)\s*(\d+)$")
-_STATE_SENATE = re.compile(r"^STATE SENATOR,?\s*(?:DISTRICT|DIST\.?)\s*(\d+)")
-_STATE_HOUSE = re.compile(r"^STATE REPRESENTATIVE,?\s*(?:DISTRICT|DIST\.?)\s*(\d+)")
+_HOUSE = re.compile(r"^(?:UNITED STATES|US|U\.S\.) REPRESENTATIVE,?\s*(?:DISTRICT|DIST\.?)?\s*(\d+)$")
+_STATE_SENATE = re.compile(r"^STATE SENATOR,?\s*(?:DISTRICT|DIST\.?)?\s*(\d+)")
+_STATE_HOUSE = re.compile(r"^STATE REPRESENTATIVE,?\s*(?:DISTRICT|DIST\.?)?\s*(\d+)")
 
 #: Contests on every county's ballot: merged statewide, so no county prefix.
 _SHARED_LOCAL = (
     (re.compile(r"^CHIEF JUSTICE, SUPREME COURT$"), lambda m: "supreme-court-chief-justice"),
     (
-        re.compile(r"^JUSTICE, SUPREME COURT, PLACE (\d+)(?:,? UNEXPIRED TERM)?$"),
+        re.compile(r"^JUSTICE, SUPREME COURT,?\s*(?:PLACE\s*)?(\d+)(?:,? UNEXPIRED TERM)?$"),
         lambda m: f"supreme-court-place-{_id(m.group(1))}",
     ),
     (
@@ -168,7 +170,7 @@ _SHARED_LOCAL = (
         lambda m: "presiding-judge-court-criminal-appeals",
     ),
     (
-        re.compile(r"^JUDGE, COURT OF CRIMINAL APPEALS, PLACE (\d+)(?:,? UNEXPIRED TERM)?$"),
+        re.compile(r"^JUDGE, COURT OF CRIMINAL APPEALS,?\s*(?:PLACE\s*)?(\d+)(?:,? UNEXPIRED TERM)?$"),
         lambda m: f"court-criminal-appeals-place-{_id(m.group(1))}",
     ),
     (
@@ -177,8 +179,8 @@ _SHARED_LOCAL = (
     ),
     (
         re.compile(
-            r"^JUSTICE, (\d+)(?:ST|ND|RD|TH) COURT OF APPEALS DISTRICT"
-            r"(?:, PLACE (\d+))?$"
+            r"^JUSTICE, (\d+)(?:ST|ND|RD|TH) COURT OF APPEALS(?: DISTRICT)?"
+            r"(?:,?\s*PLACE (\d+))?(?:,? UNEXPIRED TERM)?$"
         ),
         lambda m: f"court-of-appeals-{_id(m.group(1))}-place-{_id(m.group(2) or '1')}",
     ),
@@ -200,7 +202,8 @@ def _norm(name: str) -> str:
     cleaned = re.sub(r"\b(DISTRICT (\d+)) DISTRICT \2$", r"\1", cleaned)
     # Tarrant writes "Justice, Supreme Court, Place 2, (Unexpired Term)".
     cleaned = re.sub(r",?\s*\(UNEXPIRED TERM\)$", ", UNEXPIRED TERM", cleaned)
-    return re.sub(r"\s+-\s+", " ", cleaned)  # "Place 2 - Unexpired Term"
+    cleaned = re.sub(r"\s+-\s+", " ", cleaned)  # "Place 2 - Unexpired Term"
+    return cleaned.rstrip(". ")  # several counties end "Ct of App Dist." with a period
 
 
 def _id(part: str) -> str:
@@ -208,7 +211,12 @@ def _id(part: str) -> str:
 
 
 def _expand(name: str) -> str:
-    return re.sub(r"[A-Z]+", lambda match: _ABBREV.get(match.group(0), match.group(0)), name)
+    # Whole words only: "1ST" must not expand its "ST" to "STATE".
+    return re.sub(
+        r"(?<![A-Z0-9])[A-Z]+(?![A-Z0-9])",
+        lambda match: _ABBREV.get(match.group(0), match.group(0)),
+        name,
+    )
 
 
 def shared_key(name: str) -> RaceKey | None:

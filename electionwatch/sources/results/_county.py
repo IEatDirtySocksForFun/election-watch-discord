@@ -39,16 +39,18 @@ BASE = "https://results.enr.clarityelections.com"
 _PLACEHOLDER = re.compile(r"^NO (?:CANDIDATE|NOMINATION)(?: FILED| MADE)?$|^(?:REJECTED|UNASSIGNED) WRITE-?INS?$", re.I)
 
 #: Some counties repeat the party in the candidate name ("REP Ted Cruz") even though the
-#: contest also carries a party column, and Travis writes it in parentheses ("(R) Ted Cruz").
-#: Kept as-is, the same candidate would not merge with "Ted Cruz" from the next county.
+#: contest also carries a party column, and Travis writes it in parentheses ("(R) Ted Cruz"
+#: in 2024, "Ted Cruz (REP)" in 2026). Kept as-is, the same candidate would not merge with
+#: "Ted Cruz" from the next county.
 _PARTY_PREFIX = re.compile(r"^(REP|DEM|LIB|GRN|GRE|CON|CST|IND|NPA|NP|WRI|REF|FWD|NMC|NMD)\.?\s+(\S.*)$", re.I)
 _PAREN_PARTY_PREFIX = re.compile(r"^\(([A-Za-z]{1,3})\)\s+(\S.*)$")
+_PAREN_PARTY_SUFFIX = re.compile(r"^(.*?\S)\s+\(([A-Za-z]{1,4})\)\s*$")
 
 
 def split_party_prefix(name: str, party: str | None) -> str:
-    """'REP Ted Cruz' / '(R) Ted Cruz' with party REP -> 'Ted Cruz'. Only strips a prefix
-    that repeats the contest's own party column, so a title like 'Rep. John Lewis' is left
-    alone."""
+    """'REP Ted Cruz' / '(R) Ted Cruz' / 'Ted Cruz (REP)' with party REP -> 'Ted Cruz'.
+    Only strips an affix that repeats the contest's own party column, so a title like
+    'Rep. John Lewis' is left alone."""
     if not party:
         return name
     text = name or ""
@@ -56,6 +58,9 @@ def split_party_prefix(name: str, party: str | None) -> str:
         match = pattern.match(text)
         if match and c.norm_party(match.group(1)) == party:
             return match.group(2).strip()
+    match = _PAREN_PARTY_SUFFIX.match(text)
+    if match and c.norm_party(match.group(2)) == party:
+        return match.group(1).strip()
     return name
 
 
