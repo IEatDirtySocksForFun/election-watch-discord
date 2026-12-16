@@ -155,8 +155,13 @@ nothing.
 | Brazoria, Hays                                                                        | —                                                               | —      | —          | `TX/<county>` 404 on Clarity                                                                                                                                      | not feasible yet                                                |
 
 **Total verified: 48.6%** of the 2024 Texas Senate vote (5,485,910 of 11,291,854), up from
-17.9%. Dallas and Williamson, already configured, would take it to about 60% once both list
-the general. A single live poll on 2026-10-27 merged **13 counties** for `TX SEN`, all at 0 votes.
+17.9%. A single live poll on 2026-10-27 merged **13 counties** for `TX SEN`, all at 0 votes.
+On 2026-12-16 the 2026 general count was live in **18 counties** (17 Clarity counties plus
+Harris; Dallas and Comal are the only configured Clarity counties without a 2026 general) and
+merged for `TX SEN`, `TX GOV` and house districts. Contest titles vary across those live
+feeds (Travis puts the party in parentheses after the candidate name; El Paso, Fort Bend,
+Galveston, Bastrop, Gregg and Rusk shorten court titles); `tx_counties` absorbs the variants
+and the `2026-live/` fixtures pin them.
 
 What to watch on the night: `tx_counties` merges whichever counties answer. Each title says
 `(partial: N counties)`. A reachable `tx_sos` or an enabled national fallback takes precedence

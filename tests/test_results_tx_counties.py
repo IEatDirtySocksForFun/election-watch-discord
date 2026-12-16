@@ -404,3 +404,69 @@ def test_fetch_includes_harris_alongside_clarity(monkeypatch):
     got = by_key(asyncio.run(go()))
     assert got["TX SEN"].total_votes == 821473 + 1548914
     assert got["TX-07"].total_votes == 173438  # Harris only
+
+
+# --- 2026 general live count (fixtures captured 2026-12-16) ------------------------------
+
+
+LIVE_AT = datetime(2026, 12, 16, 13, 15, tzinfo=timezone.utc)
+
+
+def _parse_live(name: str, county: str):
+    return tx_counties.parse_tx_county(load(f"2026-live/{name}"), None, county=county, fetched_at=LIVE_AT)
+
+
+def test_live_2026_travis_party_suffix_is_stripped_and_merges():
+    travis = _parse_live("travis_summary.json", "Travis")
+    keys = by_key(travis)
+    assert keys["TX SEN"].total_votes == 551145
+    cands = {candidate.name: (candidate.party, candidate.votes) for candidate in keys["TX SEN"].candidates}
+    assert cands["James Talarico"] == ("DEM", 432141)
+    assert cands["Ken Paxton"] == ("REP", 110018)
+    assert all("(" not in candidate.name for candidate in keys["TX SEN"].candidates)
+    # 2026-11-03 names are "James Talarico (DEM)" in Travis and plain in El Paso.
+    elpaso = _parse_live("el_paso_summary.json", "El_Paso")
+    sen = by_key(_county.merge(travis + elpaso, source="tx_counties", url=tx_counties.HUMAN))["TX SEN"]
+    assert sen.title == "United States Senator (partial: 2 counties)"
+    assert sen.total_votes == 551145 + 220834
+    merged = {candidate.name: (candidate.party, candidate.votes) for candidate in sen.candidates}
+    assert merged["James Talarico"] == ("DEM", 432141 + 160873)
+    assert merged["Ken Paxton"] == ("REP", 110018 + 55010)
+    assert merged["Write-in"][1] == 947 + 256
+
+
+def test_live_2026_el_paso_short_contest_titles_map_to_shared_keys():
+    keys = by_key(_parse_live("el_paso_summary.json", "El_Paso"))
+    assert keys["TX-16"].total_votes == 197664
+    assert keys["TX-23"].total_votes == 20144
+    assert keys["TX HD-74"].total_votes == 11849
+    assert keys["TX LOCAL supreme-court-place-2"].total_votes == 215153
+    assert keys["TX LOCAL court-criminal-appeals-place-3"].total_votes == 215017
+    assert keys["TX LOCAL court-of-appeals-15-place-2"].total_votes == 214121
+
+
+def test_live_2026_court_titles_merge_across_county_variants():
+    galveston = by_key(_parse_live("galveston_summary.json", "Galveston"))
+    assert galveston["TX LOCAL court-of-appeals-1-place-3"].total_votes == 131842
+    assert galveston["TX LOCAL court-of-appeals-1-place-4"].total_votes == 131743
+    assert galveston["TX LOCAL court-of-appeals-1-place-5"].total_votes == 131683
+
+    bastrop = by_key(_parse_live("bastrop_summary.json", "Bastrop"))
+    assert bastrop["TX LOCAL court-of-appeals-15-chief-justice"].total_votes == 36046
+
+    fort_bend = by_key(_parse_live("fort_bend_summary.json", "Fort_Bend"))
+    assert fort_bend["TX-07"].total_votes == 57202
+    assert fort_bend["TX SEN"].total_votes == 333576
+    assert {candidate.name for candidate in fort_bend["TX SEN"].candidates} == {
+        "James Talarico",
+        "Ken Paxton",
+        "Ted Brown",
+        "Write-in",
+    }
+    assert fort_bend["TX LOCAL court-criminal-appeals-place-3"].total_votes == 323904
+    assert fort_bend["TX LOCAL court-of-appeals-1-place-4"].total_votes == 321763
+
+    gregg = by_key(_parse_live("gregg_summary.json", "Gregg"))
+    rusk = by_key(_parse_live("rusk_summary.json", "Rusk"))
+    assert gregg["TX LOCAL court-of-appeals-12-place-3"].total_votes == 27120
+    assert rusk["TX LOCAL court-of-appeals-12-place-3"].total_votes == 13162

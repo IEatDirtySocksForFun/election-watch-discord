@@ -129,3 +129,30 @@ harris_2026_resultsbyballot.json
   https://appfiles.harrisvotes.com/harrisvotes/prd/Data/1126/resultsbyballot.json
   2026 general, zero votes ("dt": 2026-09-17), 6 of 231 contests: Senator, District 7,
   Governor, Chief Justice 15th Court of Appeals, County Judge, City of Houston Prop A.
+
+--- Added 2026-12-16 (live 2026 general count; plain bot User-Agent, one GET each) ---
+
+Each is {county}_summary.json from
+  https://results.enr.clarityelections.com/TX/{County}/{eid}/{ver}/json/en/summary.json
+Contest objects are kept verbatim; only the contest list is trimmed. The 2026 general
+count was live in 18 counties on 2026-12-16 (all configured counties except Dallas and
+Comal, whose elections.json lists no general, plus Harris).
+
+travis_summary.json    127492 / 386718   United States Senator, Governor, United States
+  Representative District 10 and District 37, Judge, Court of Criminal Appeals Place 3 and
+  Place 4 (candidate names carry a parenthesised party suffix, "James Talarico (DEM)").
+el_paso_summary.json   127348 / 387377   US Senator, Governor, US Representative 16 and 23,
+  "Justice, Supreme Court 2, Unex Term" (no "Place", "Unex Term"), Judge, Court of Criminal
+  Appeals 3, State Representative 74, "Justice, 15th Crt of Appeals, Pl 2".
+galveston_summary.json 127478 / 386804   United States Senator, Justice, 1st Court of
+  Appeals District Place 3, Place 4 Unexpired Term and Place 5.
+bastrop_summary.json   127476 / 386593   US Senator, "Chief Justice, 15th Ct of App Dist."
+  (trailing period).
+fort_bend_summary.json 127480 / 386662   UNITED STATES SENATOR, "UNITED STATES
+  REPRESENTATIVE, DISTRICT 7 District 7", "JUDGE, COURT OF CRIMINAL APPEALS PLACE 3" (no
+  comma), "JUSTICE, 1ST COURT OF APPEALS DISTRICT, PLACE 4 - UNEXPI" (party prefixes on
+  candidate names, truncated "UNEXPI").
+gregg_summary.json     127493 / 387157   U. S. SENATOR, "JUSTICE, 12TH COURT OF APPEALS
+  DISTRICT, PLACE 3  - UNEXPIRED TERM" (double space before the hyphen).
+rusk_summary.json      127574 / 387678   US Senator, "Justice, 12th Ct of App Dist, Pl 3
+  Unexp".

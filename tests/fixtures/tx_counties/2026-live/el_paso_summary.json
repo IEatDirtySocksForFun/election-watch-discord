@@ -1,0 +1,548 @@
+[
+ {
+  "CATKEY": "C_1",
+  "CAT": "FEDERAL",
+  "SUBCATKEY": "C_1_1",
+  "SUBCAT": "US SENATOR",
+  "C": "US Senator",
+  "K": "0033",
+  "AggID": null,
+  "regvoters": 0,
+  "BCxContest": 0,
+  "VF": 1,
+  "TP": 236,
+  "PR": 225,
+  "TV": 0,
+  "BC": 0,
+  "RC": 0,
+  "RO": 0,
+  "CH": [
+   "Ken Paxton",
+   "James Talarico",
+   "Ted Brown",
+   "Write-in"
+  ],
+  "CHAggId": null,
+  "P": [
+   "Rep",
+   "Dem",
+   "Lib",
+   ""
+  ],
+  "PCT": [
+   24.9101134789027,
+   72.8479310251139,
+   2.12603131764131,
+   0.115924178342103
+  ],
+  "V": [
+   55010,
+   160873,
+   4695,
+   256
+  ],
+  "RCVRoundVGain": null,
+  "RCVRoundPCTGain": null,
+  "T": [
+   220834
+  ],
+  "RCVExhaustedBallots": null,
+  "RCVBallotsCast": null,
+  "RCVOverVotes": null,
+  "W": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "CRC": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "CRO": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "IsCumulative": null,
+  "CumulativeVotes": null,
+  "CumulativeChoices": null,
+  "CumulativePercentages": null,
+  "IsContestNoChoice": 0,
+  "IsRCV": false,
+  "RCVAwaitingResults": false,
+  "RCVRounds": 0
+ },
+ {
+  "CATKEY": "C_2",
+  "CAT": "STATE",
+  "SUBCATKEY": "C_2_1",
+  "SUBCAT": "TEXAS STATE OFFICIALS",
+  "C": "Governor",
+  "K": "0036",
+  "AggID": null,
+  "regvoters": 0,
+  "BCxContest": 0,
+  "VF": 1,
+  "TP": 236,
+  "PR": 225,
+  "TV": 0,
+  "BC": 0,
+  "RC": 0,
+  "RO": 0,
+  "CH": [
+   "Greg Abbott",
+   "Gina Hinojosa",
+   "Pat Dixon",
+   "Write-in"
+  ],
+  "CHAggId": null,
+  "P": [
+   "Rep",
+   "Dem",
+   "Lib",
+   ""
+  ],
+  "PCT": [
+   28.0054830216335,
+   70.1700098622006,
+   1.74217131275843,
+   0.0823358034074356
+  ],
+  "V": [
+   61905,
+   155108,
+   3851,
+   182
+  ],
+  "RCVRoundVGain": null,
+  "RCVRoundPCTGain": null,
+  "T": [
+   221046
+  ],
+  "RCVExhaustedBallots": null,
+  "RCVBallotsCast": null,
+  "RCVOverVotes": null,
+  "W": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "CRC": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "CRO": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "IsCumulative": null,
+  "CumulativeVotes": null,
+  "CumulativeChoices": null,
+  "CumulativePercentages": null,
+  "IsContestNoChoice": 0,
+  "IsRCV": false,
+  "RCVAwaitingResults": false,
+  "RCVRounds": 0
+ },
+ {
+  "CATKEY": "C_1",
+  "CAT": "FEDERAL",
+  "SUBCATKEY": "C_1_2",
+  "SUBCAT": "US REP DISTRICT 16",
+  "C": "US Representative 16",
+  "K": "0034",
+  "AggID": null,
+  "regvoters": 0,
+  "BCxContest": 0,
+  "VF": 1,
+  "TP": 210,
+  "PR": 203,
+  "TV": 0,
+  "BC": 0,
+  "RC": 0,
+  "RO": 0,
+  "CH": [
+   "Adam Bauman",
+   "Veronica Escobar"
+  ],
+  "CHAggId": null,
+  "P": [
+   "Rep",
+   "Dem"
+  ],
+  "PCT": [
+   29.1858912093249,
+   70.8141087906751
+  ],
+  "V": [
+   57690,
+   139974
+  ],
+  "RCVRoundVGain": null,
+  "RCVRoundPCTGain": null,
+  "T": [
+   197664
+  ],
+  "RCVExhaustedBallots": null,
+  "RCVBallotsCast": null,
+  "RCVOverVotes": null,
+  "W": [
+   0,
+   0
+  ],
+  "CRC": [
+   0,
+   0
+  ],
+  "CRO": [
+   0,
+   0
+  ],
+  "IsCumulative": null,
+  "CumulativeVotes": null,
+  "CumulativeChoices": null,
+  "CumulativePercentages": null,
+  "IsContestNoChoice": 0,
+  "IsRCV": false,
+  "RCVAwaitingResults": false,
+  "RCVRounds": 0
+ },
+ {
+  "CATKEY": "C_1",
+  "CAT": "FEDERAL",
+  "SUBCATKEY": "C_1_3",
+  "SUBCAT": "US REP DISTRICT 23",
+  "C": "US Representative 23",
+  "K": "0035",
+  "AggID": null,
+  "regvoters": 0,
+  "BCxContest": 0,
+  "VF": 1,
+  "TP": 26,
+  "PR": 22,
+  "TV": 0,
+  "BC": 0,
+  "RC": 0,
+  "RO": 0,
+  "CH": [
+   "Brandon Herrera",
+   "Katy Padilla Stout",
+   "Ben Mendoza"
+  ],
+  "CHAggId": null,
+  "P": [
+   "Rep",
+   "Dem",
+   "Ind"
+  ],
+  "PCT": [
+   27.7899126290707,
+   68.5812152501986,
+   3.62887212073074
+  ],
+  "V": [
+   5598,
+   13815,
+   731
+  ],
+  "RCVRoundVGain": null,
+  "RCVRoundPCTGain": null,
+  "T": [
+   20144
+  ],
+  "RCVExhaustedBallots": null,
+  "RCVBallotsCast": null,
+  "RCVOverVotes": null,
+  "W": [
+   0,
+   0,
+   0
+  ],
+  "CRC": [
+   0,
+   0,
+   0
+  ],
+  "CRO": [
+   0,
+   0,
+   0
+  ],
+  "IsCumulative": null,
+  "CumulativeVotes": null,
+  "CumulativeChoices": null,
+  "CumulativePercentages": null,
+  "IsContestNoChoice": 0,
+  "IsRCV": false,
+  "RCVAwaitingResults": false,
+  "RCVRounds": 0
+ },
+ {
+  "CATKEY": "C_2",
+  "CAT": "STATE",
+  "SUBCATKEY": "C_2_2",
+  "SUBCAT": "SUPREME COURT OF TEXAS",
+  "C": "Justice, Supreme Court 2, Unex Term",
+  "K": "0044",
+  "AggID": null,
+  "regvoters": 0,
+  "BCxContest": 0,
+  "VF": 1,
+  "TP": 236,
+  "PR": 225,
+  "TV": 0,
+  "BC": 0,
+  "RC": 0,
+  "RO": 0,
+  "CH": [
+   "James P. Sullivan",
+   "Chari Kelly"
+  ],
+  "CHAggId": null,
+  "P": [
+   "Rep",
+   "Dem"
+  ],
+  "PCT": [
+   28.8831668626512,
+   71.1168331373488
+  ],
+  "V": [
+   62143,
+   153010
+  ],
+  "RCVRoundVGain": null,
+  "RCVRoundPCTGain": null,
+  "T": [
+   215153
+  ],
+  "RCVExhaustedBallots": null,
+  "RCVBallotsCast": null,
+  "RCVOverVotes": null,
+  "W": [
+   0,
+   0
+  ],
+  "CRC": [
+   0,
+   0
+  ],
+  "CRO": [
+   0,
+   0
+  ],
+  "IsCumulative": null,
+  "CumulativeVotes": null,
+  "CumulativeChoices": null,
+  "CumulativePercentages": null,
+  "IsContestNoChoice": 0,
+  "IsRCV": false,
+  "RCVAwaitingResults": false,
+  "RCVRounds": 0
+ },
+ {
+  "CATKEY": "C_2",
+  "CAT": "STATE",
+  "SUBCATKEY": "C_2_3",
+  "SUBCAT": "TEXAS COURT OF CRIMINAL APPEALS",
+  "C": "Judge, Court of Criminal Appeals 3",
+  "K": "0047",
+  "AggID": null,
+  "regvoters": 0,
+  "BCxContest": 0,
+  "VF": 1,
+  "TP": 236,
+  "PR": 225,
+  "TV": 0,
+  "BC": 0,
+  "RC": 0,
+  "RO": 0,
+  "CH": [
+   "Thomas Smith",
+   "Okey Anyiam",
+   "Mark Ash"
+  ],
+  "CHAggId": null,
+  "P": [
+   "Rep",
+   "Dem",
+   "Lib"
+  ],
+  "PCT": [
+   28.1382402321677,
+   68.3257602887214,
+   3.53599947911095
+  ],
+  "V": [
+   60502,
+   146912,
+   7603
+  ],
+  "RCVRoundVGain": null,
+  "RCVRoundPCTGain": null,
+  "T": [
+   215017
+  ],
+  "RCVExhaustedBallots": null,
+  "RCVBallotsCast": null,
+  "RCVOverVotes": null,
+  "W": [
+   0,
+   0,
+   0
+  ],
+  "CRC": [
+   0,
+   0,
+   0
+  ],
+  "CRO": [
+   0,
+   0,
+   0
+  ],
+  "IsCumulative": null,
+  "CumulativeVotes": null,
+  "CumulativeChoices": null,
+  "CumulativePercentages": null,
+  "IsContestNoChoice": 0,
+  "IsRCV": false,
+  "RCVAwaitingResults": false,
+  "RCVRounds": 0
+ },
+ {
+  "CATKEY": "C_2",
+  "CAT": "STATE",
+  "SUBCATKEY": "C_2_4",
+  "SUBCAT": "TEXAS STATE OF HOUSE REPRESENTATIVES",
+  "C": "State Representative 74",
+  "K": "0050",
+  "AggID": null,
+  "regvoters": 0,
+  "BCxContest": 0,
+  "VF": 1,
+  "TP": 13,
+  "PR": 10,
+  "TV": 0,
+  "BC": 0,
+  "RC": 0,
+  "RO": 0,
+  "CH": [
+   "Robert Garza",
+   "Eddie Morales Jr."
+  ],
+  "CHAggId": null,
+  "P": [
+   "Rep",
+   "Dem"
+  ],
+  "PCT": [
+   27.8926491687062,
+   72.1073508312938
+  ],
+  "V": [
+   3305,
+   8544
+  ],
+  "RCVRoundVGain": null,
+  "RCVRoundPCTGain": null,
+  "T": [
+   11849
+  ],
+  "RCVExhaustedBallots": null,
+  "RCVBallotsCast": null,
+  "RCVOverVotes": null,
+  "W": [
+   0,
+   0
+  ],
+  "CRC": [
+   0,
+   0
+  ],
+  "CRO": [
+   0,
+   0
+  ],
+  "IsCumulative": null,
+  "CumulativeVotes": null,
+  "CumulativeChoices": null,
+  "CumulativePercentages": null,
+  "IsContestNoChoice": 0,
+  "IsRCV": false,
+  "RCVAwaitingResults": false,
+  "RCVRounds": 0
+ },
+ {
+  "CATKEY": "C_2",
+  "CAT": "STATE",
+  "SUBCATKEY": "C_2_6",
+  "SUBCAT": "TEXAS JUSTICE, 15TH COURT OF APPEALS",
+  "C": "Justice, 15th Crt of Appeals, Pl 2",
+  "K": "0056",
+  "AggID": null,
+  "regvoters": 0,
+  "BCxContest": 0,
+  "VF": 1,
+  "TP": 236,
+  "PR": 225,
+  "TV": 0,
+  "BC": 0,
+  "RC": 0,
+  "RO": 0,
+  "CH": [
+   "Scott K. Field",
+   "Tom Baker"
+  ],
+  "CHAggId": null,
+  "P": [
+   "Rep",
+   "Dem"
+  ],
+  "PCT": [
+   28.3708744121315,
+   71.6291255878685
+  ],
+  "V": [
+   60748,
+   153373
+  ],
+  "RCVRoundVGain": null,
+  "RCVRoundPCTGain": null,
+  "T": [
+   214121
+  ],
+  "RCVExhaustedBallots": null,
+  "RCVBallotsCast": null,
+  "RCVOverVotes": null,
+  "W": [
+   0,
+   0
+  ],
+  "CRC": [
+   0,
+   0
+  ],
+  "CRO": [
+   0,
+   0
+  ],
+  "IsCumulative": null,
+  "CumulativeVotes": null,
+  "CumulativeChoices": null,
+  "CumulativePercentages": null,
+  "IsContestNoChoice": 0,
+  "IsRCV": false,
+  "RCVAwaitingResults": false,
+  "RCVRounds": 0
+ }
+]
