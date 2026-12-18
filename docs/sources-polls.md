@@ -31,21 +31,26 @@ involved anywhere: "partisan", "sponsor" and party codes are parsed, never infer
 ### 1. votehub
 
 - **Code:** `electionwatch/sources/polls/votehub.py`
-- **Method:** JSON API, `GET https://api.votehub.com/polls`. The endpoint returns the whole
-  database as one array (~2.9 MB, no auth, no pagination). Query parameters (`poll_type`,
-  `state`, ...) are accepted but ignored, so the adapter downloads once per fetch cycle and
-  filters locally.
+- **Method:** JSON API, `GET https://polling.votehub.com/polls`. The endpoint is paginated:
+  each response is `{"items": [...], "total": N}` and accepts `poll_type`, `limit` (at most
+  500; above that HTTP 422) and `offset`. The adapter requests the three race poll types
+  separately (`us-senator`, `governor`, `us-representative`), walks the offset pages and
+  caches the merged records for 30 minutes. No auth, no key. The older
+  `https://api.votehub.com/polls` endpoint returned the whole database in one array; on
+  2026-12-18 it answered HTTP 500 (its database host no longer resolves), and VoteHub's own
+  polls page now reads from `polling.votehub.com`.
 - **Races:** US Senate (`us-senator`), Governor (`governor`) and US House (`us-representative`,
   district from `subject` = "2026 IL-04"; single-district states such as "2026 AK-01" map to the
-  at-large key `AK-AL`).
+  at-large key `AK-AL`). Primary polls (`2026 Texas Democratic`) are skipped.
 - **Fields:** pollster, start/end date, sample size, population (LV/RV/A), sponsors (joined),
   partisan flag, poll URL, per-candidate percentages.
-- **Verified:** 2026-10-27 (fixture `tests/fixtures/votehub_polls/`).
+- **Verified:** 2026-12-18 (fixtures `tests/fixtures/votehub_polls/`).
 - **Flags:** `scrape = False`, `enabled_by_default = True`.
 - **Limits:** VoteHub publishes no party per answer, so `PollResult.party` is `None` for
   candidate polls. Party-word answers (generic ballot "Dem"/"Rep") are normalised with
   `normalize_party`. `internal` is always `false` upstream (VoteHub exports partisanship
-  through `partisan` instead).
+  through `partisan` instead). A full refresh is four requests at the current totals
+  (Senate one page, Governor two, House one).
 
 ### 2. 270towin
 

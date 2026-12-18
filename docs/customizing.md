@@ -58,15 +58,15 @@ Floors (the fastest each kind is refreshed):
 
 Published limits used by default (researched 2026-10-28):
 
-| host                                       | limit      | note                                                                    |
-| ------------------------------------------ | ---------- | ----------------------------------------------------------------------- |
-| gamma-api.polymarket.com                   | 300 / 10 s | Polymarket docs (`/markets`)                                            |
-| api.elections.kalshi.com                   | 10 / s     | only a keyed tier (20/s) is published; half of it                       |
-| en.wikipedia.org                           | 200 / min  | needs a User-Agent with contact info (the bot sends one)                |
-| api.ap.org                                 | 10 / s     | typical key quota; check the key's quota with AP                        |
-| results.enr.clarityelections.com           | 4 / s      | nothing published; static files on a CDN shared by many county adapters |
-| civicapi.org, api.votehub.com, other hosts | 1 / s      | nothing published                                                       |
-| CNN, NBC, Fox, CBS, ABC feeds, 270toWin    | 10 / min   | undocumented; CNN and NBC block bursts                                  |
+| host                                           | limit      | note                                                                    |
+| ---------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| gamma-api.polymarket.com                       | 300 / 10 s | Polymarket docs (`/markets`)                                            |
+| api.elections.kalshi.com                       | 10 / s     | only a keyed tier (20/s) is published; half of it                       |
+| en.wikipedia.org                               | 200 / min  | needs a User-Agent with contact info (the bot sends one)                |
+| api.ap.org                                     | 10 / s     | typical key quota; check the key's quota with AP                        |
+| results.enr.clarityelections.com               | 4 / s      | nothing published; static files on a CDN shared by many county adapters |
+| civicapi.org, polling.votehub.com, other hosts | 1 / s      | nothing published                                                       |
+| CNN, NBC, Fox, CBS, ABC feeds, 270toWin        | 10 / min   | undocumented; CNN and NBC block bursts                                  |
 
 User commands follow the same rule: a refresh is the most that can change between two looks, so
 a user can repeat a command for the same race or state once every **2 refresh intervals** of

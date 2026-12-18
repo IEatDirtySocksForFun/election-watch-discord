@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "id": "gov202youbb5e2c57",
+   "poll_type": "governor",
+   "sample_size": 2245,
+   "population": "lv",
+   "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/ttw_ia_20261006_lv.pdf",
+   "created_at": "2026-10-15",
+   "start_date": "2026-10-06",
+   "end_date": "2026-10-12",
+   "pollster": "YouGov",
+   "pollster_grade": "B",
+   "seat_name": null,
+   "sponsors": [],
+   "internal": false,
+   "partisan": null,
+   "subject": "2026 Iowa",
+   "pollster_id": 7,
+   "answers": [
+    {
+     "choice": "Rob Sand",
+     "pct": 50
+    },
+    {
+     "choice": "Zach Lahn",
+     "pct": 44
+    }
+   ],
+   "average_weights": {
+    "g_2026_ia_00": 0.343
+   }
+  }
+ ],
+ "total": 1
+}
