@@ -1,11 +1,18 @@
-"""VoteHub polling API adapter (verified 2026-10-27).
+"""VoteHub polling API adapter (verified 2026-12-18).
 
-``GET https://api.votehub.com/polls`` returns VoteHub's whole public polling
-database as one JSON array (~2.9 MB, no auth, no pagination; query parameters
-such as ``poll_type``/``state`` are accepted but ignored by the API). Every
-record carries a stable ``id``, the pollster, fieldwork dates, sample and
-population, sponsors and a ``partisan`` flag -- which is why this adapter is
-enabled by default while the HTML scrapers are not.
+``GET https://polling.votehub.com/polls`` returns VoteHub's public polling
+database as paginated JSON objects: ``{"items": [...], "total": N}`` (no auth,
+no key). The adapter asks for the three race poll types separately with
+``poll_type`` (``us-senator``, ``governor``, ``us-representative``) and walks
+``offset`` pages of at most 500 records (``limit`` above 500 is rejected with
+HTTP 422). Every record carries a stable ``id``, the pollster, fieldwork dates,
+sample and population, sponsors and a ``partisan`` flag -- which is why this
+adapter is enabled by default while the HTML scrapers are not.
+
+The previous endpoint, ``https://api.votehub.com/polls``, returned the whole
+database as one array; it has answered HTTP 500 since 2026-12-18 because its
+database host no longer resolves, and VoteHub's own polls page now reads from
+``polling.votehub.com``.
 
 Caveat: ``answers[].choice`` is a candidate name only. VoteHub publishes no
 party per answer, so ``PollResult.party`` is ``None`` for candidate polls
@@ -29,7 +36,9 @@ from ._common import norm_space, state_code
 
 log = logging.getLogger(__name__)
 
-API_URL = "https://api.votehub.com/polls"
+API_URL = "https://polling.votehub.com/polls"
+PAGE_LIMIT = 500  # the API rejects limit > 500 with HTTP 422
+MAX_PAGES = 40  # safety cap per poll type (20,000 records)
 
 # poll_type -> Level the race belongs to
 _TYPES: dict[str, Level] = {
@@ -96,11 +105,15 @@ def _result(choice: str, pct: float) -> PollResult:
     return PollResult(name=name, party=party, pct=float(pct))
 
 
-def parse_votehub_polls(payload: list[dict], keys: list[RaceKey]) -> list[Poll]:
-    """Turn the VoteHub ``/polls`` array into :class:`Poll` objects for ``keys``."""
+def parse_votehub_polls(payload: list[dict] | dict, keys: list[RaceKey]) -> list[Poll]:
+    """Turn a VoteHub ``/polls`` response (``{"items": [...]}``) or record list into
+    :class:`Poll` objects for ``keys``."""
     index = _key_index(keys)
+    records = payload.get("items") if isinstance(payload, dict) else payload
     polls: list[Poll] = []
-    for record in payload or []:
+    for record in records or []:
+        if not isinstance(record, dict):
+            continue
         kind = record.get("poll_type")
         if kind not in _TYPES:
             continue
@@ -167,21 +180,41 @@ class VoteHubPollSource(PollSource):
         self._cache: list[dict] | None = None
         self._cached_at = 0.0
 
+    async def _page(self, client: httpx.AsyncClient, poll_type: str, offset: int) -> tuple[list[dict], int | None]:
+        try:
+            resp = await client.get(
+                API_URL,
+                params={"poll_type": poll_type, "limit": PAGE_LIMIT, "offset": offset},
+                headers={"Accept": "application/json"},
+            )
+        except httpx.HTTPError as exc:
+            raise SourceUnavailable(f"votehub: {exc}") from exc
+        if resp.status_code >= 400:
+            raise SourceUnavailable(f"votehub: HTTP {resp.status_code}")
+        try:
+            decoded = resp.json()
+        except ValueError as exc:  # an HTML error/challenge page instead of JSON
+            raise SourceUnavailable("votehub: response is not JSON") from exc
+        items = decoded.get("items") if isinstance(decoded, dict) else None
+        if not isinstance(items, list):
+            raise SourceUnavailable("votehub: unexpected payload")
+        total = decoded.get("total")
+        return items, total if isinstance(total, int) else None
+
     async def _payload(self, client: httpx.AsyncClient) -> list[dict]:
         if self._cache is None or time.monotonic() - self._cached_at >= self.CACHE_SECONDS:
-            try:
-                resp = await client.get(API_URL, headers={"Accept": "application/json"})
-            except httpx.HTTPError as exc:
-                raise SourceUnavailable(f"votehub: {exc}") from exc
-            if resp.status_code >= 400:
-                raise SourceUnavailable(f"votehub: HTTP {resp.status_code}")
-            try:
-                decoded = resp.json()
-            except ValueError as exc:  # an HTML error/challenge page instead of JSON
-                raise SourceUnavailable("votehub: response is not JSON") from exc
-            if not isinstance(decoded, list):
-                raise SourceUnavailable("votehub: unexpected payload")
-            self._cache, self._cached_at = decoded, time.monotonic()
+            records: list[dict] = []
+            for poll_type in _TYPES:
+                offset = 0
+                for _ in range(MAX_PAGES):
+                    items, total = await self._page(client, poll_type, offset)
+                    records.extend(item for item in items if isinstance(item, dict))
+                    offset += len(items)
+                    if not items or len(items) < PAGE_LIMIT or (total is not None and offset >= total):
+                        break
+                else:
+                    raise SourceUnavailable("votehub: pagination did not finish")
+            self._cache, self._cached_at = records, time.monotonic()
         return self._cache
 
     async def fetch_polls(self, keys: list[RaceKey], client: httpx.AsyncClient) -> list[Poll]:

@@ -1,0 +1,207 @@
+{
+ "items": [
+  {
+   "id": "us-202votf3cddc83",
+   "poll_type": "us-senator",
+   "sample_size": 700,
+   "population": "lv",
+   "url": "https://drive.google.com/file/d/1ZWt7_rFQzMxjeueMCX4GoFyqIe9jRk8X/view",
+   "created_at": "2026-10-24",
+   "start_date": "2026-10-21",
+   "end_date": "2026-10-22",
+   "pollster": "VoteNexus",
+   "pollster_grade": null,
+   "seat_name": null,
+   "sponsors": [
+    "Knock Every Door"
+   ],
+   "internal": true,
+   "partisan": "DEM",
+   "subject": "2026 Idaho",
+   "pollster_id": 286,
+   "answers": [
+    {
+     "choice": "Jim Risch",
+     "pct": 49
+    },
+    {
+     "choice": "Tod Achilles",
+     "pct": 43
+    }
+   ],
+   "average_weights": {
+    "s_2026_id_02": 0.607
+   }
+  },
+  {
+   "id": "us-202vot936927b5",
+   "poll_type": "us-senator",
+   "sample_size": 531,
+   "population": "lv",
+   "url": "https://cdn.votehub.com/pdfs/VoteHub_Verasight_Oct_2026_Ohio_Report_D1CB7735.pdf",
+   "created_at": "2026-10-22",
+   "start_date": "2026-10-01",
+   "end_date": "2026-10-20",
+   "pollster": "VoteHub/Verasight",
+   "pollster_grade": null,
+   "seat_name": null,
+   "sponsors": [
+    "VoteHub"
+   ],
+   "internal": false,
+   "partisan": null,
+   "subject": "2026 Ohio",
+   "pollster_id": 283,
+   "answers": [
+    {
+     "choice": "Sherrod Brown",
+     "pct": 47.5
+    },
+    {
+     "choice": "Jon Husted",
+     "pct": 43.6
+    },
+    {
+     "choice": "Bill Redpath",
+     "pct": 1.1
+    },
+    {
+     "choice": "Greg Levy",
+     "pct": 1
+    }
+   ],
+   "average_weights": {
+    "s_2026_oh_03": 0.668
+   }
+  },
+  {
+   "id": "us-202cor3c24665b",
+   "poll_type": "us-senator",
+   "sample_size": 1409,
+   "population": "lv",
+   "url": "https://heritageaction.com/press/new-heritage-action-poll-82-of-texas-voters-support-proof-of-citizenship-to-register-to-vote",
+   "created_at": "2026-10-28",
+   "start_date": "2026-10-10",
+   "end_date": "2026-10-15",
+   "pollster": "Cor Strategies",
+   "pollster_grade": null,
+   "seat_name": null,
+   "sponsors": [],
+   "internal": null,
+   "partisan": "REP",
+   "subject": "2026 Texas",
+   "pollster_id": 86,
+   "answers": [
+    {
+     "choice": "Ken Paxton",
+     "pct": 40
+    },
+    {
+     "choice": "James Talarico",
+     "pct": 44
+    }
+   ],
+   "average_weights": {
+    "s_2026_tx_02": 0.191
+   }
+  },
+  {
+   "id": "us-202z tb2a3f7be",
+   "poll_type": "us-senator",
+   "sample_size": 483,
+   "population": "lv",
+   "url": "https://x.com/rbrtraining/status/2108302504446337272",
+   "created_at": "2026-10-09",
+   "start_date": "2026-09-28",
+   "end_date": "2026-10-01",
+   "pollster": "Z to A Research",
+   "pollster_grade": null,
+   "seat_name": null,
+   "sponsors": [
+    "Rust Belt Rising"
+   ],
+   "internal": false,
+   "partisan": "DEM",
+   "subject": "2026 Michigan",
+   "pollster_id": 163,
+   "answers": [
+    {
+     "choice": "Abdul El-Sayed",
+     "pct": 49
+    },
+    {
+     "choice": "Mike Rogers",
+     "pct": 42
+    },
+    {
+     "choice": "Lydia Christensen",
+     "pct": 3
+    }
+   ],
+   "average_weights": {
+    "s_2026_mi_02": 0.08
+   }
+  },
+  {
+   "id": "us-202pub85665d25",
+   "poll_type": "us-senator",
+   "sample_size": 556,
+   "population": "rv",
+   "url": "https://e1.nmcdn.io/assets/ppp/wp-content/uploads/2026/03/NorthCarolinaResults31626.pdf",
+   "created_at": "2026-03-16",
+   "start_date": "2026-03-13",
+   "end_date": "2026-03-14",
+   "pollster": "Public Policy Polling",
+   "pollster_grade": null,
+   "seat_name": null,
+   "sponsors": [],
+   "internal": false,
+   "partisan": null,
+   "subject": "2026 North Carolina",
+   "pollster_id": 79,
+   "answers": [
+    {
+     "choice": "Roy Cooper",
+     "pct": 47
+    },
+    {
+     "choice": "Michael Whatley",
+     "pct": 44
+    }
+   ],
+   "average_weights": {
+    "s_2026_nc_02": 0
+   }
+  },
+  {
+   "id": "us-202youa56ad1a9",
+   "poll_type": "us-senator",
+   "sample_size": 2408,
+   "population": "lv",
+   "url": "https://d3nnbamw3dez3b.cloudfront.net/documents/tx_ttw_20260226.pdf",
+   "created_at": "2026-03-03",
+   "start_date": "2026-02-26",
+   "end_date": "2026-03-02",
+   "pollster": "YouGov",
+   "pollster_grade": "B",
+   "seat_name": null,
+   "sponsors": [],
+   "internal": false,
+   "partisan": null,
+   "subject": "2026 Texas Democratic",
+   "pollster_id": 7,
+   "answers": [
+    {
+     "choice": "Jasmine Crockett",
+     "pct": 40
+    },
+    {
+     "choice": "James Talarico",
+     "pct": 53
+    }
+   ],
+   "average_weights": {}
+  }
+ ],
+ "total": 6
+}

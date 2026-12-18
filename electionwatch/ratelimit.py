@@ -16,7 +16,7 @@ the requests that refreshes already running are expected to make. Every number c
 overridden by the operator (docs/customizing.md):
 
     EW_RATE_SAFETY=2                                      use at most 1/2 of each limit
-    EW_RATE_LIMITS=civicapi.org=600/60,api.votehub.com=1000/3600   requests/seconds per host
+    EW_RATE_LIMITS=civicapi.org=600/60,polling.votehub.com=1000/3600   requests/seconds per host
     EW_INTERVALS=odds=120,polls=1800,polymarket=300,polymarket:odds=600
                                     seconds, by kind, source, or source:kind (most specific wins)
 
@@ -75,7 +75,7 @@ HOST_LIMITS: dict[str, Limit] = {
     # Nothing published: a request a second for civicAPI and VoteHub (free, keyless), ten a
     # minute for the news outlets' undocumented feeds, which block this bot after bursts.
     "civicapi.org": Limit(1, 1, "none published"),
-    "api.votehub.com": Limit(1, 1, "none published"),
+    "polling.votehub.com": Limit(1, 1, "none published"),
     "www.270towin.com": Limit(10, 60, "none published (HTML pages)"),
     "cnn.io": Limit(10, 60, "undocumented feed; CNN blocks bursts"),
     "cnn.com": Limit(10, 60, "undocumented feed; CNN blocks bursts"),
@@ -103,7 +103,7 @@ current_source: contextvars.ContextVar[str | None] = contextvars.ContextVar("cur
 
 
 def parse_limits(raw: str) -> dict[str, Limit]:
-    """ "civicapi.org=600/60,api.votehub.com=1000/3600" -> {host: Limit}. Bad parts are skipped."""
+    """ "civicapi.org=600/60,polling.votehub.com=1000/3600" -> {host: Limit}. Bad parts are skipped."""
     by_host: dict[str, Limit] = {}
     for part in raw.split(","):
         host, sep, value = part.partition("=")
